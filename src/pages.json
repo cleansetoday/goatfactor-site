@@ -1,0 +1,94 @@
+{
+ "/about/": {
+  "title": "About Goat Factor: a founder-led, video-led growth partner",
+  "noindex": false
+ },
+ "/buyer-intelligence-audit/": {
+  "title": "Buyer intelligence audit for B2B SaaS",
+  "noindex": false
+ },
+ "/book-a-call/": {
+  "title": "Book a strategy call",
+  "noindex": true
+ },
+ "/contact/": {
+  "title": "Contact Goat Factor",
+  "noindex": true
+ },
+ "/": {
+  "title": "Goat Factor | Video-led organic growth for B2B SaaS",
+  "noindex": false
+ },
+ "/how-we-work/": {
+  "title": "How we work: Cue. Shoot. Play. Replay.",
+  "noindex": false
+ },
+ "/insights/": {
+  "title": "Insights on B2B SaaS growth, video and AI discovery",
+  "noindex": false
+ },
+ "/lab/video-results-in-saas-comparison-searches/": {
+  "title": "How often do SaaS comparison searches show video? A study of 21,976 US searches",
+  "noindex": false
+ },
+ "/lab/": {
+  "title": "Goat Factor Lab: original research and software experiments",
+  "noindex": false
+ },
+ "/404/": {
+  "title": "Page not found",
+  "noindex": true
+ },
+ "/privacy-policy/": {
+  "title": "Privacy policy",
+  "noindex": false
+ },
+ "/90-day-growth-program/": {
+  "title": "The 90-day video-led growth program for B2B SaaS",
+  "noindex": false
+ },
+ "/services/": {
+  "title": "Services for B2B SaaS: research, video, distribution and measurement",
+  "noindex": false
+ },
+ "/services/buyer-intelligence/": {
+  "title": "Buyer intelligence for B2B SaaS content",
+  "noindex": false
+ },
+ "/services/organic-distribution/": {
+  "title": "Organic distribution for SaaS video: YouTube, search and beyond",
+  "noindex": false
+ },
+ "/services/performance-intelligence/": {
+  "title": "Performance intelligence for SaaS video content",
+  "noindex": false
+ },
+ "/services/video-production/": {
+  "title": "SaaS video production built on real product expertise",
+  "noindex": false
+ },
+ "/terms/": {
+  "title": "Terms of use",
+  "noindex": false
+ },
+ "/work/why-youtube-matters-for-b2b-software/": {
+  "title": "Why YouTube matters for B2B software: an independent film",
+  "noindex": false
+ },
+ "/work/": {
+  "title": "Our work: independent projects and the thinking behind them",
+  "noindex": false
+ },
+ "/insights/how-ai-discovery-changes-software-marketing/": {
+  "title": "How AI-powered discovery changes software marketing",
+  "noindex": false
+ },
+ "/insights/measuring-video-assisted-conversions-in-b2b-saas/": {
+  "title": "How to measure video-assisted conversions in B2B SaaS",
+  "noindex": false
+ },
+ "/insights/saas-video-production-is-becoming-commoditized/": {
+  "title": "SaaS video production is becoming a commodity. Here is what is not.",
+  "noindex": false
+ }
+}

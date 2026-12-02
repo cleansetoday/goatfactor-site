@@ -1,0 +1,74 @@
+{
+ "hero": {
+  "title": "A buyer journey, and the system behind content that helps",
+  "desc": "Muted preview: a B2B buyer researches a problem, meets look-alike options, finds one genuinely useful video, and the Cue, Shoot, Play, Replay system behind it.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT22S",
+  "src": "/assets/video/hero.mp4",
+  "poster": "/assets/video/hero.jpg",
+  "date": "2026-12-03"
+ },
+ "cue": {
+  "title": "Cue: from scattered buyer signals to one content decision",
+  "desc": "Illustrative example of buyer intelligence: questions from sales, search, support, competitors and customers prioritised into the next video.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT12S",
+  "src": "/assets/video/cue.mp4",
+  "poster": "/assets/video/cue.jpg",
+  "date": "2026-12-03"
+ },
+ "shoot": {
+  "title": "Shoot: from expert notes to storyboard to edit",
+  "desc": "Illustrative example of expert-led production: interview notes become a storyboard, then an edited video.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT12S",
+  "src": "/assets/video/shoot.mp4",
+  "poster": "/assets/video/shoot.jpg",
+  "date": "2026-12-03"
+ },
+ "play": {
+  "title": "Play: one useful video adapted for each buyer touchpoint",
+  "desc": "Illustrative example of organic distribution across a video platform, search, LinkedIn, a product page, a help centre and sales follow-up.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT12S",
+  "src": "/assets/video/play.mp4",
+  "poster": "/assets/video/play.jpg",
+  "date": "2026-12-03"
+ },
+ "replay": {
+  "title": "Replay: evidence shaping the next decision",
+  "desc": "Illustrative example of performance intelligence: watch time, comments, website visits and sales feedback leading to keep, change and next decisions.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT12S",
+  "src": "/assets/video/replay.mp4",
+  "poster": "/assets/video/replay.jpg",
+  "date": "2026-12-03"
+ },
+ "method": {
+  "title": "Cue. Shoot. Play. Replay. The Goat Factor method",
+  "desc": "A 56-second film explaining Goat Factor's operating method for video-led organic growth, with illustrative examples.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT56S",
+  "schema": true,
+  "src": "/assets/video/method.mp4",
+  "poster": "/assets/video/method.jpg",
+  "date": "2026-12-03"
+ },
+ "ytcase": {
+  "title": "Why YouTube matters for B2B software",
+  "desc": "An independent 68-second film built from Semrush US keyword data for three SaaS products, showing how often comparison searches show video results.",
+  "w": 1080,
+  "h": 1350,
+  "duration": "PT1M8S",
+  "schema": true,
+  "src": "/assets/video/ytcase.mp4",
+  "poster": "/assets/video/ytcase.jpg",
+  "date": "2026-12-03"
+ }
+}

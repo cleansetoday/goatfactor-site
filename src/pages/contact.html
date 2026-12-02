@@ -1,0 +1,31 @@
+<!--
+title: Contact Goat Factor
+nav_title: Contact
+crumb: Contact
+path: /contact/
+description: Contact Goat Factor about video-led organic growth for your B2B SaaS product. Short form, reply within two working days.
+schema: ContactPage
+needs: form
+kind: Contact
+summary: Send a short note about your product and growth challenge.
+-->
+<section class="page-hero">
+ <div class="wrap split">
+  <div>
+   <p class="eyebrow">Contact</p>
+   <h1>Tell us about your product.</h1>
+   <p class="lead">A few lines are enough. We reply within two working days. If you already know you want to talk, <a href="/book-a-call/">book a strategy call</a> instead.</p>
+   <p class="mut small">We only use what you send to reply to you. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  </div>
+  <form class="form card" data-gf-form="contact" novalidate>
+   <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required><p class="err" id="c-name-err" hidden>Please enter your name.</p></div>
+   <div class="field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" required><p class="err" id="c-email-err" hidden>Please enter a valid email address.</p></div>
+   <div class="field"><label for="c-site">Company website</label><input id="c-site" name="website" type="url" inputmode="url" placeholder="https://" autocomplete="url"></div>
+   <div class="field"><label for="c-msg">What is your main growth challenge?</label><textarea id="c-msg" name="message" required></textarea><p class="err" id="c-msg-err" hidden>Please add a short note.</p></div>
+   <div class="hp" aria-hidden="true"><label for="c-hp">Leave this empty</label><input id="c-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
+   <input type="hidden" name="subject" value="New enquiry from goatfactor.co">
+   <button class="btn btn-primary" type="submit">Send message</button>
+   <p class="form-status" role="status" aria-live="polite" hidden></p>
+  </form>
+ </div>
+</section>

@@ -1,448 +1,173 @@
-<!DOCTYPE html>
-<html lang="en" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GoatFactor · Videos for B2B SaaS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* White and ink lead. Blue, orange and yellow appear softly: glows, tints, icons, tags and numbers. */
-:root{color-scheme:light;--k:#171A22;--p:#006DCA;--s:#FF642D;--a:#FDC23C;--mut:#555B66;--line:#E7E8EB}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 'Open Sans',system-ui,sans-serif;background:#fff;color:var(--k);overflow-x:clip}
-h1,h2,h3,.logo{font-family:Outfit,sans-serif}
-.wrap{max-width:1180px;margin:auto}
-a{color:inherit}
-/* nav + hero */
-.hero{overflow:clip;padding:0 max(5vw,16px) clamp(60px,7vw,104px);background:radial-gradient(620px 420px at 92% 12%,color-mix(in srgb,var(--p) 13%,transparent),transparent 70%),radial-gradient(520px 360px at 2% 100%,color-mix(in srgb,var(--s) 10%,transparent),transparent 70%)}
-nav{display:flex;align-items:center;gap:26px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-weight:800;font-size:25px;margin-right:auto;display:flex;align-items:center;gap:8px;letter-spacing:-.03em;text-decoration:none}
-.logo svg{width:40px;height:40px}.logo em{font-style:normal;color:var(--s)}
-nav a{text-decoration:none;font:600 14.5px Montserrat,sans-serif}
-nav a:not(.logo):not(.btn):hover{color:var(--p)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:26px;font:700 15px Montserrat,sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ink{background:var(--k);color:#fff;box-shadow:0 10px 24px -12px rgba(23,26,34,.6)}
-.btn.line{border:2px solid var(--k)}
-.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
-.btn svg{width:15px;height:15px}
-.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(34px,4.5vw,64px)}
-.pill{display:inline-flex;gap:8px;align-items:center;font:700 13px Montserrat,sans-serif;padding:7px 13px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--p) 10%,#fff),color-mix(in srgb,var(--a) 18%,#fff));margin-bottom:20px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--s)}
-h1{font-size:clamp(42px,5.6vw,70px);line-height:1;font-weight:800;margin:0 0 20px;letter-spacing:-.035em;text-wrap:balance}
-h1 em{font-style:normal;position:relative;white-space:nowrap}
-h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.16em;border-radius:9px;background:linear-gradient(90deg,var(--p),var(--s));opacity:.85;z-index:-1}
-.sub{font-size:19px;max-width:48ch;color:var(--mut);margin:0 0 30px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.player{position:relative;background:var(--k);border-radius:24px;padding:16px;box-shadow:0 40px 70px -40px rgba(23,26,34,.75);color:#fff}
-.player:before{content:"";position:absolute;inset:-26px -26px auto auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 70%,transparent),transparent 70%);z-index:-1}
-.screen{aspect-ratio:16/9;border-radius:14px;background:radial-gradient(400px 220px at 80% 0,color-mix(in srgb,var(--p) 45%,transparent),transparent 70%),linear-gradient(135deg,#252A36,#12141A);display:grid;place-items:center;position:relative;overflow:hidden}
-.screen .pl{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.12)}
-.screen .pl svg{width:28px;height:28px;margin-left:5px}
-.screen .tt{position:absolute;left:16px;top:14px;right:16px;font:700 15px Outfit,sans-serif}
-.screen .tt small{display:block;font:600 12px Montserrat,sans-serif;opacity:.65;margin-bottom:3px}
-.bar{height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin:14px 2px 12px;position:relative}
-.bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:linear-gradient(90deg,var(--p),var(--s));border-radius:4px}
-.bar b{position:absolute;left:62%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
-.found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.found span{font:600 12.5px Montserrat,sans-serif;background:rgba(255,255,255,.07);border-radius:10px;padding:9px 10px;display:flex;gap:7px;align-items:center}
-.found svg{width:16px;height:16px;flex:none;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-/* sections */
-section{overflow-x:clip;padding:clamp(60px,7vw,108px) max(5vw,16px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 12.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
-.eyebrow:before{content:"";width:18px;height:3px;border-radius:3px;background:var(--c,var(--s))}
-h2{font-size:clamp(32px,4vw,52px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
-.lead{font-size:18px;color:var(--mut);max-width:60ch;margin:0 0 38px}
-.dark{background:var(--k);color:#fff}.dark .lead{color:#BFC3CC}.dark .eyebrow{color:#BFC3CC}
-.tint{background:linear-gradient(120deg,color-mix(in srgb,var(--p) 6%,#fff),#fff 55%,color-mix(in srgb,var(--a) 12%,#fff))}
-/* positioning band */
-.pos{padding:clamp(48px,6vw,80px) max(5vw,16px);border-block:1px solid var(--line)}
-.pos p{margin:0;font:700 clamp(26px,3.3vw,42px)/1.18 Outfit,sans-serif;letter-spacing:-.02em;max-width:30ch}
-.pos b{color:var(--p)}.pos i{font-style:normal;color:var(--s)}
-/* gartner */
-.fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.big{font:800 clamp(96px,14vw,180px)/.85 Montserrat,sans-serif;letter-spacing:-.05em;background:linear-gradient(160deg,var(--a),var(--s));-webkit-background-clip:text;background-clip:text;color:transparent}
-.big small{display:block;font:700 14px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#BFC3CC;-webkit-text-fill-color:#BFC3CC;margin-top:14px}
-.split{display:grid;grid-template-columns:17fr 83fr;height:14px;border-radius:9px;overflow:hidden;margin:22px 0 10px}
-.split i:first-child{background:var(--a)}.split i:last-child{background:linear-gradient(90deg,var(--p),color-mix(in srgb,var(--p) 60%,var(--k)))}
-.splitl{display:flex;justify-content:space-between;font:600 13px Montserrat,sans-serif;color:#BFC3CC}
-.src{font-size:13px;color:#8E93A0;margin-top:18px}
-/* problems */
-.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
-.cx{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--c)}
-.cx:nth-child(5n+1){--c:var(--p)}.cx:nth-child(5n+2){--c:var(--s)}.cx:nth-child(5n+3){--c:var(--a)}.cx:nth-child(5n+4){--c:var(--p)}.cx:nth-child(5n+5){--c:var(--s)}
-.cx q{display:block;font:700 19px/1.28 Outfit,sans-serif;quotes:"\201C" "\201D"}
-/* make */
-.make{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.mk{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
-.mk .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,var(--c) 14%,#fff)}
-.mk:nth-child(1){--c:var(--p)}.mk:nth-child(2){--c:var(--s)}.mk:nth-child(3){--c:#C98E00}.mk:nth-child(4){--c:var(--p)}
-.mk .ic svg{width:21px;height:21px;fill:none;stroke:var(--c);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.mk h3{margin:0 0 6px;font-size:20px}.mk p{margin:0;color:var(--mut);font-size:15px}
-.cam{margin-top:20px;padding:18px 22px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 16%,#fff),color-mix(in srgb,var(--a) 6%,#fff));font-size:15.5px}
-.cam b{font-family:Montserrat,sans-serif}
-.search{margin-top:14px;padding:18px 22px;border-radius:16px;background:color-mix(in srgb,var(--p) 7%,#fff);font-size:15.5px}
-.search b{font-family:Montserrat,sans-serif;color:var(--p)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sp{border-radius:20px;padding:24px;background:#21252F;border-top:4px solid var(--c)}
-.sp:nth-child(1){--c:var(--p)}.sp:nth-child(2){--c:var(--s)}.sp:nth-child(3){--c:var(--a)}.sp:nth-child(4){--c:#fff}
-.sp b{display:flex;align-items:center;gap:10px;font:800 13px Montserrat,sans-serif;letter-spacing:.1em;color:var(--c);margin-bottom:12px}
-.sp b svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sp h3{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}.sp p{margin:0;color:#BFC3CC;font-size:15.5px}
-/* who */
-.who{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.wc{border-radius:20px;padding:28px;background:#fff;border:1px solid var(--line)}
-.wc.yes{border-left:5px solid var(--p)}
-.wc.no{background:transparent;border-style:dashed}
-.wc h3{margin:0 0 10px;font-size:21px}.wc p{margin:0;color:var(--mut)}
-/* promises */
-.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pr{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
-.pr .d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,var(--c) 15%,#fff)}
-.pr:nth-child(3n+1){--c:var(--p)}.pr:nth-child(3n+2){--c:var(--s)}.pr:nth-child(3n+3){--c:#C98E00}
-.pr .d svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.pr h3{margin:0 0 6px;font-size:21px}.pr p{margin:0;color:var(--mut);font-size:15.5px}
-/* closing */
-.end{text-align:center;background:radial-gradient(560px 280px at 50% 0,color-mix(in srgb,var(--s) 28%,transparent),transparent 72%),radial-gradient(500px 260px at 90% 100%,color-mix(in srgb,var(--p) 30%,transparent),transparent 72%),var(--k);color:#fff}
-.end h2{font-size:clamp(36px,5vw,64px)}
-.end .lead{margin:0 auto 32px;color:#BFC3CC}
-.end .btns{justify-content:center}
-.end .btn.ink{background:#fff;color:var(--k)}.end .btn.line{border-color:#fff;color:#fff}
-footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:#7A808A}
-footer .logo{font-size:19px;margin:0}footer .logo svg{width:30px;height:30px}
-@media(max-width:900px){.grid,.who,.fact{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.prom{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:not(.logo):not(.btn){display:none}}
-@media(max-width:560px){.steps,.prom,.found{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-
-/* ===== Motion ===== */
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
-@keyframes prog{from{width:0}to{width:62%}}
-@keyframes knob{from{left:0}to{left:62%}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.12)}}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(7deg)}}
-@keyframes under{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes marq{to{transform:translateX(-50%)}}
-@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
-@keyframes blink{50%{opacity:.25}}
-@keyframes spinin{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
-.logo .hn{transform-origin:55px 52px;animation:wiggle 2.8s ease-in-out 1.2s infinite}
-h1 .w{display:inline-block;opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
-h1 em:after{transform-origin:left;transform:scaleX(0);animation:under .8s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
-.pill{animation:pop .6s ease both}
-.sub{animation:rise .8s ease .75s both}
-.hero .btns{animation:rise .8s ease .95s both}
-.player{animation:rise 1s cubic-bezier(.2,.8,.2,1) .4s both,floaty 6s ease-in-out 1.6s infinite}
-.player:before{animation:drift 9s ease-in-out infinite}
-.screen .pl{animation:pulse 1.8s ease-out infinite}
-.bar i{animation:prog 2.6s cubic-bezier(.3,.7,.2,1) 1.2s both}
-.bar b{animation:knob 2.6s cubic-bezier(.3,.7,.2,1) 1.2s both}
-.found span{opacity:0;animation:pop .5s ease forwards}
-.found span:nth-child(1){animation-delay:2.2s}.found span:nth-child(2){animation-delay:2.45s}.found span:nth-child(3){animation-delay:2.7s}
-.hero{position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite}
-.blob.b1{width:260px;height:260px;background:color-mix(in srgb,var(--p) 30%,transparent);right:4%;top:8%}
-.blob.b2{width:200px;height:200px;background:color-mix(in srgb,var(--s) 22%,transparent);left:-40px;bottom:0;animation-duration:18s;animation-direction:reverse}
-.blob.b3{width:140px;height:140px;background:color-mix(in srgb,var(--a) 40%,transparent);left:45%;top:30%;animation-duration:11s}
-.hero .wrap{position:relative;z-index:1}
-.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s);margin-right:6px;animation:blink 1.2s infinite}
-/* marquee */
-.marq{overflow:hidden;background:var(--k);color:#fff;padding:16px 0;white-space:nowrap}
-.marq .tr{display:inline-flex;gap:40px;animation:marq 26s linear infinite;padding-left:40px}
-.marq span{font:700 clamp(18px,2vw,24px) Outfit,sans-serif;display:inline-flex;align-items:center;gap:40px}
-.marq span:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--s))}
-.marq span:nth-child(3n+1){--c:var(--p)}.marq span:nth-child(3n+2){--c:var(--s)}.marq span:nth-child(3n){--c:var(--a)}
-.marq:hover .tr{animation-play-state:paused}
-/* scroll reveals */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*110ms)}
-.js .rv.l{transform:translateX(-40px)}.js .rv.r{transform:translateX(40px)}.js .rv.z{transform:scale(.88)}
-.js .rv.in{opacity:1;transform:none}
-.pos p .hl2{background:linear-gradient(90deg,var(--s),var(--a),var(--s));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-.js .split i{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.js .split i:last-child{transition-delay:.5s}
-.js .split.in i{transform:none}
-.cx,.mk,.pr,.wc{transition:transform .25s,box-shadow .25s,border-color .25s}
-.cx:hover,.mk:hover,.pr:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 40px -24px rgba(23,26,34,.35)}
-.mk:hover .ic,.pr:hover .d{animation:wiggle .5s ease}
-.sp{transition:transform .3s,background .3s}
-.sp:hover{transform:translateY(-6px);background:#272C38}
-.sp b svg{transition:transform .4s}.sp:hover b svg{transform:scale(1.25) rotate(-8deg)}
-.js .pr .d{opacity:0}.js .pr.in .d{animation:spinin .6s ease forwards;animation-delay:calc(var(--d,0)*110ms + .2s)}
-.end h2 .w{display:inline-block}
-.js .end h2 .w{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--i)*80ms)}
-.js .end.in h2 .w{opacity:1;transform:none}
-.end .btn.ink{animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,100,45,.0)}50%{box-shadow:0 0 0 10px rgba(255,100,45,.25)}}
-.btn.ink:hover{box-shadow:0 14px 30px -10px rgba(23,26,34,.6)}
-.prog-top{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--p),var(--s),var(--a));z-index:50}
-nav{position:relative}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv,.js .end h2 .w,.js .pr .d,h1 .w,.found span{opacity:1!important;transform:none!important}.js .split i,h1 em:after{transform:none!important}}
-
-/* ===== Grid background ===== */
-body{background-color:#fff;background-image:linear-gradient(rgba(23,26,34,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(23,26,34,.055) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
-.hero,.tint,.pos{background-color:transparent}
-.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--p) 18%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--p) 18%,transparent) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(520px 340px at 75% 30%,#000,transparent 75%);mask:radial-gradient(520px 340px at 75% 30%,#000,transparent 75%);animation:gridmove 12s linear infinite;z-index:0}
-@keyframes gridmove{to{background-position:56px 56px}}
-.dark,.end,.marq{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px}
-.dark{background-color:var(--k)}
-.end{background:radial-gradient(560px 280px at 50% 0,color-mix(in srgb,var(--s) 28%,transparent),transparent 72%),radial-gradient(500px 260px at 90% 100%,color-mix(in srgb,var(--p) 30%,transparent),transparent 72%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/56px 56px,var(--k)}
-.tint{background:linear-gradient(120deg,color-mix(in srgb,var(--p) 6%,transparent),transparent 55%,color-mix(in srgb,var(--a) 12%,transparent))}
-/* ===== Sticky top bar ===== */
-.top{position:sticky;top:0;z-index:40;padding:0 max(5vw,16px);background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);transition:box-shadow .3s,background .3s}
-.top nav{border-bottom:0;transition:padding .3s}
-.top.shrink{box-shadow:0 10px 30px -18px rgba(23,26,34,.35);background:rgba(255,255,255,.9)}
-.top.shrink nav{padding:10px 0}
-.top.shrink .logo svg{width:34px;height:34px}
-.logo svg{transition:width .3s,height .3s}
-nav a:not(.logo):not(.btn){position:relative}
-nav a:not(.logo):not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--s);transform:scaleX(0);transform-origin:right;transition:transform .3s}
-nav a:not(.logo):not(.btn):hover:after{transform:scaleX(1);transform-origin:left}
-/* ===== Video slots ===== */
-.vslot{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#12141A;isolation:isolate}
-.vslot.vert{aspect-ratio:9/16}
-.vslot.sm{margin-bottom:16px}
-.vslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(260px 160px at 80% 0,color-mix(in srgb,var(--p) 50%,transparent),transparent 70%),radial-gradient(220px 140px at 0 100%,color-mix(in srgb,var(--s) 38%,transparent),transparent 70%),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/22px 22px,#15181F;color:#fff}
-.ph .scan{position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(transparent,rgba(255,255,255,.08),transparent);animation:scan 3.2s linear infinite}
-@keyframes scan{to{top:100%}}
-.ph .pb{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:pulse 2s ease-out infinite;transition:transform .3s}
-.ph .pb svg{width:20px;height:20px;fill:var(--k);margin-left:3px}
-.vslot:hover .pb{transform:scale(1.15)}
-.ph .vt{position:absolute;left:12px;bottom:10px;right:50px;font:700 13px Montserrat,sans-serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph .vid{position:absolute;right:10px;top:9px;font:700 10.5px Montserrat,sans-serif;background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px;letter-spacing:.06em}
-.vslot.dk{background:#0E1015}
-.vslot.sm .pb{width:40px;height:40px}.vslot.sm .pb svg{width:16px;height:16px}
-/* sample work */
-.work{position:relative}
-.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
-.sw{margin:0;border-radius:18px;background:#fff;border:1px solid var(--line);padding:10px;transition:transform .3s,box-shadow .3s}
-.sw.vert{grid-row:span 2}
-.sw:hover{box-shadow:0 26px 50px -28px rgba(23,26,34,.45)}
-.sw figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 2px;font-size:14px}.sw figcaption b{font-family:Montserrat,sans-serif}.sw figcaption span{color:var(--mut);text-align:right}
-.sw.vert .vslot{height:calc(100% - 38px);aspect-ratio:auto}
-.marq.m2{background-color:#fff;color:var(--k);border-block:1px solid var(--line)}
-.marq.m2 .tr{animation-direction:reverse;animation-duration:20s}
-.marq.m2 span{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.02em}
-/* ===== Spotlight on dark sections ===== */
-.spot{position:relative}
-.spot:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 60%);z-index:0;transition:opacity .3s}
-.spot>.wrap{position:relative;z-index:1}
-/* closing floating shapes */
-.endbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.end{position:relative}.end>.wrap{position:relative;z-index:1}
-.endbg i{position:absolute;bottom:-80px;width:64px;height:44px;border:2px solid rgba(255,255,255,.14);border-radius:12px;animation:up 14s linear infinite}
-.endbg i:after{content:"";position:absolute;left:50%;top:50%;border-left:12px solid rgba(255,255,255,.2);border-top:8px solid transparent;border-bottom:8px solid transparent;transform:translate(-40%,-50%)}
-.endbg i:nth-child(1){left:6%;animation-delay:0s}.endbg i:nth-child(2){left:22%;animation-delay:-4s;transform:scale(.7)}.endbg i:nth-child(3){left:40%;animation-delay:-9s}.endbg i:nth-child(4){left:62%;animation-delay:-2s;border-color:rgba(255,100,45,.3)}.endbg i:nth-child(5){left:80%;animation-delay:-7s;border-color:rgba(253,194,60,.28)}.endbg i:nth-child(6){left:92%;animation-delay:-11s;border-color:rgba(0,109,202,.4)}
-@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-760px) rotate(25deg);opacity:0}}
-/* checkmarks draw */
-.js .pr .chk{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s ease .5s}
-.js .pr.in .chk{stroke-dashoffset:0}
-/* h2 words */
-.js h2.rv .ww{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--j)*55ms)}
-.js h2.rv.in .ww{opacity:1;transform:none}
-.js h2.rv{opacity:1!important;transform:none!important}
-/* steps connector */
-.steps{position:relative}
-.steps:before{content:"";position:absolute;left:0;right:0;top:-18px;height:2px;background:linear-gradient(90deg,var(--p),var(--s),var(--a),#fff);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.steps.in:before{transform:scaleX(1)}
-/* tilt */
-.tilt{transform-style:preserve-3d;will-change:transform}
-/* play word colour cycle */
-h1 em{background:linear-gradient(90deg,var(--k),var(--p),var(--s),var(--k));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards,shine 6s linear 1.6s infinite!important}
-h1 em:after{-webkit-text-fill-color:initial}
-.magnet{transition:transform .2s ease-out}
-.caret{display:inline-block;width:2px;height:1em;background:#fff;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.wgrid{grid-template-columns:minmax(0,1fr)}.sw.vert{grid-row:auto}.sw.vert .vslot{aspect-ratio:9/16;height:auto}}
-@media(prefers-reduced-motion:reduce){.js h2.rv .ww{opacity:1!important;transform:none!important}.js .pr .chk{stroke-dashoffset:0!important}.steps:before{transform:none!important}}
-
-/* ===== Distinct entrance per section ===== */
-.js .fx-blur.rv{transform:none;filter:blur(14px);letter-spacing:.06em;transition:opacity 1.1s,filter 1.1s,letter-spacing 1.2s cubic-bezier(.2,.8,.2,1)}
-.js .fx-blur.rv.in{filter:none;letter-spacing:-.02em}
-.js .big.rv{transform:scale(.4) rotate(-12deg);transition:opacity .9s,transform 1.1s cubic-bezier(.34,1.56,.64,1)}
-.js .big.rv.in{transform:none}
-.js .fx-flip{perspective:1000px}
-.js .fx-flip .rv{transform:rotateX(-75deg) translateY(30px);transform-origin:50% 0;transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.25,1.15);transition-delay:calc(var(--d,0)*120ms)}
-.js .fx-flip .rv.in{transform:none}
-.js .fx-wipe .rv{transform:none;clip-path:inset(100% 0 0 0 round 18px);opacity:1;transition:clip-path 1s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d,0)*140ms)}
-.js .fx-wipe .rv.in{clip-path:inset(0 0 0 0 round 18px)}
-.js .fx-skew .rv{transform:translateX(-80px) skewX(10deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*160ms)}
-.js .fx-skew .rv.in{transform:none}
-.js .fx-pop .rv{transform:scale(.6);transition:opacity .5s,transform .7s cubic-bezier(.34,1.7,.64,1);transition-delay:calc(var(--d,0)*90ms)}
-.js .fx-pop .rv.in{transform:none}
-.js .who .rv.l{transform:translateX(-120px) rotate(-3deg)}.js .who .rv.r{transform:translateX(120px) rotate(3deg)}
-.js .who .rv.in{transform:none}
-.js .lead.rv{transform:none;filter:blur(6px);transition:opacity .9s,filter .9s}
-.js .lead.rv.in{filter:none}
-.js .cam.rv.l{transform:translateX(-60px)}.js .search.rv.r{transform:translateX(60px)}
-.js .src.rv{transform:translateY(10px)}
-@media(prefers-reduced-motion:reduce){.js .rv{filter:none!important;clip-path:none!important;transform:none!important;opacity:1!important}}
-</style></head><body>
-
-<div class="prog-top" id="pt"></div>
-<div class="top" id="top"><div class="wrap"><nav>
- <a class="logo" href="#" aria-label="GoatFactor home"><svg viewBox="0 0 120 120"><rect x="8" y="34" width="104" height="70" rx="20" fill="#171A22"/><path d="M50 52L80 68L50 84Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><g class="hn"><path d="M43 54C36 32 24 18 8 20C22 28 34 38 57 52Z" fill="#FF642D"/><path d="M53 55C52 30 44 13 27 7C42 22 51 36 68 55Z" fill="#FF642D"/></g><circle cx="60" cy="64" r="3.6" fill="#171A22"/></svg><span>goat<em>factor</em></span></a>
- <a href="#make">What we make</a><a href="#how">How it works</a><a href="#who">Who it's for</a><a class="btn ink sm" href="#start">Book a Sample</a>
-</nav></div></div>
-<header class="hero"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="wrap">
-
-<div class="grid">
- <div>
-  <span class="pill"><i></i>Videos for B2B SaaS</span>
-  <h1><span class="w" style="--i:0">Make</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">product</span> <span class="w" style="--i:3">the</span> <span class="w" style="--i:4">one</span> <span class="w" style="--i:5">buyers</span> <em class="w" style="--i:6">play</em></h1>
-  <p class="sub">Your buyers research alone before they ever talk to sales. We make the videos they find, watch and trust along the way.</p>
-  <div class="btns"><a class="btn ink" href="#start">Start your goat to market</a><a class="btn line" href="#start"><svg viewBox="0 0 16 16"><path d="M4 2.5L13 8L4 13.5Z" fill="currentColor"/></svg>Book a Sample</a></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Goat Factor | Video-led organic growth for B2B SaaS</title><meta name="description" content="Goat Factor helps B2B SaaS companies become easier to find, understand and choose, with buyer research, expert-led video and organic distribution."><link rel="canonical" href="https://goatfactor.co/"><meta property="og:type" content="website"><meta property="og:site_name" content="Goat Factor"><meta property="og:title" content="Goat Factor | Video-led organic growth for B2B SaaS"><meta property="og:description" content="Goat Factor helps B2B SaaS companies become easier to find, understand and choose, with buyer research, expert-led video and organic distribution."><meta property="og:url" content="https://goatfactor.co/"><meta property="og:image" content="https://goatfactor.co/assets/img/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><meta name="theme-color" content="#171A22"><link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=20261203"><script>document.documentElement.classList.add("js");window.GF={"formEndpoint": "", "formKey": "", "email": ""}</script><script type="application/ld+json">{"@type": "Organization", "@id": "https://goatfactor.co/#org", "name": "Goat Factor", "url": "https://goatfactor.co/", "logo": "https://goatfactor.co/assets/img/logo.png", "description": "Goat Factor is a founder-led, video-led organic growth partner for B2B SaaS companies.", "@context": "https://schema.org"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Goat Factor", "url": "https://goatfactor.co/"}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Goat Factor home"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="8" y="34" width="104" height="70" rx="20" fill="#171A22"/><path d="M50 52L80 68L50 84Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M43 54C36 32 24 18 8 20C22 28 34 38 57 52Z" fill="#FF642D"/><path d="M53 55C52 30 44 13 27 7C42 22 51 36 68 55Z" fill="#FF642D"/><circle cx="60" cy="64" r="3.6" fill="#171A22"/></svg><span>goat<em>factor</em></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button><nav aria-label="Main"><ul class="menu" id="menu"><li><details><summary>Services</summary><div class="drop"><a href="/services/buyer-intelligence/">Buyer intelligence<span>Know what buyers need to hear</span></a><a href="/services/video-production/">Expert-led video production<span>Turn product expertise into video</span></a><a href="/services/organic-distribution/">Organic distribution<span>Reach buyers where they evaluate</span></a><a href="/services/performance-intelligence/">Performance intelligence<span>Measure what content changes</span></a><a href="/services/">All services<span>How the four fit together</span></a></div></details></li><li><details><summary>Our Work</summary><div class="drop"><a href="/work/">Work<span>Projects and the thinking behind them</span></a><a href="/lab/">Goat Factor Lab<span>Original research and experiments</span></a></div></details></li><li><details><summary>How We Work</summary><div class="drop"><a href="/how-we-work/">Cue. Shoot. Play. Replay.<span>Our operating method</span></a><a href="/90-day-growth-program/">90-day growth program<span>The main engagement</span></a><a href="/buyer-intelligence-audit/">Buyer intelligence audit<span>A paid diagnostic to start</span></a></div></details></li><li><a href="/insights/">Insights</a></li><li><a href="/about/">About</a></li><li class="cta-li"><a href="/book-a-call/" data-track="cta_book_call_nav">Book a call</a></li></ul></nav></div></header><main id="main">
+<section class="hero grid-bg">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="eyebrow">Video-led organic growth for B2B SaaS</p>
+   <h1>Make your SaaS easier to find, understand and choose.</h1>
+   <p class="lead">We research what your buyers need to know, turn your product expertise into useful video, and put it where buyers evaluate software. Then we measure what it changes.</p>
+   <div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call_hero">Book a strategy call</a><a class="btn btn-line" href="/work/">Explore our work</a></div>
+  </div>
+  <div><figure class="vid"><video muted playsinline loop preload="none" data-autoplay poster="/assets/video/hero.jpg" data-src="/assets/video/hero.mp4" data-name="hero" aria-label="A buyer journey, and the system behind content that helps" width="1920" height="1080"></video><button class="vid-btn" type="button">Play</button></figure><figcaption class="vid-cap">A buyer's evaluation, and the system behind content that helps. Muted preview.</figcaption></div>
  </div>
- <div class="player" data-v="H01" role="img" aria-label="A product video found on YouTube, Google and AI tools">
-  <div class="screen"><div class="tt"><small><span class="rec"></span>Your SaaS · 9:42</small>Your SaaS vs Competitor: which fits a 50-person team?</div><span class="pl"><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z" fill="#171A22"/></svg></span></div>
-  <div class="bar"><i></i><b></b></div>
-  <div class="found">
-   <span><svg viewBox="0 0 24 24" stroke="#FF642D"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5L15 12L10 14.5Z"/></svg>Watched on YouTube</span>
-   <span><svg viewBox="0 0 24 24" stroke="#4DA3F0"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Found on Google</span>
-   <span><svg viewBox="0 0 24 24" stroke="#FDC23C"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>Named by AI</span>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <p class="eyebrow">The commercial problem</p>
+  <h2 class="narrow">Good software loses deals it should win because buyers never fully get it.</h2>
+  <p class="lead">Most B2B buyers research on their own long before they speak to sales, and they compare several products while they do. These are the problems we hear most from SaaS teams.</p>
+  <div class="grid g3" style="margin-top:32px">
+   <div class="card reveal"><p class="num">01</p><h3>Traffic that does not turn into demos</h3><p class="mut">Visits grow, but the people arriving are not the buyers you need, or they leave without understanding why you are different.</p></div>
+   <div class="card reveal"><p class="num">02</p><h3>Pipeline that depends on paid ads</h3><p class="mut">Paid acquisition works while the budget runs. You want assets that keep helping buyers after the campaign ends.</p></div>
+   <div class="card reveal"><p class="num">03</p><h3>A product that takes too long to explain</h3><p class="mut">Sales repeats the same walkthrough every week, and prospects still misunderstand key workflows between calls.</p></div>
+   <div class="card reveal"><p class="num">04</p><h3>Launches that announce instead of explain</h3><p class="mut">A feature ships, the post goes out, and buyers still cannot tell why it matters to their work.</p></div>
+   <div class="card reveal"><p class="num">05</p><h3>Discovery moving to AI assistants</h3><p class="mut">Buyers now ask AI tools for shortlists. Those tools rely on clear, accessible and credible information about your product.</p></div>
+   <div class="card reveal" style="background:var(--paper)"><h3>What these have in common</h3><p class="mut">Each one is a communication problem in the buying journey. Video is often the clearest way to fix it, if it answers the right question.</p></div>
   </div>
  </div>
-</div>
-</div></header>
+</section>
 
-<div class="marq" aria-hidden="true"><div class="tr"><span>Product walkthroughs</span><span>Comparisons</span><span>How-tos</span><span>Explainers</span><span>Launch videos</span><span>YouTube Shorts</span><span>LinkedIn clips</span><span>Product walkthroughs</span><span>Comparisons</span><span>How-tos</span><span>Explainers</span><span>Launch videos</span><span>YouTube Shorts</span><span>LinkedIn clips</span></div></div>
-<div class="pos tint"><div class="wrap">
- <p class="rv fx-blur"><b>GoatFactor</b> makes videos for B2B SaaS companies whose buyers <i class="hl2">decide before they talk to sales.</i></p>
-</div></div>
-
-<section class="dark spot"><div class="wrap fact">
- <div class="big rv z" id="bigN">17%<small>of buying time goes to sales</small></div>
- <div>
-  <p class="eyebrow rv" style="--c:var(--a)">How B2B buyers buy</p>
-  <h2 class="rv" style="--d:1">Buyers give sales just 17% of their buying time. The rest, they research on their own.</h2>
-  <p class="lead rv" style="--d:2;margin-bottom:0">Compare three vendors and each one gets about 5%. The other 83% is when your videos do the selling.</p>
-  <div class="split" id="spl" aria-hidden="true"><i></i><i></i></div>
-  <div class="splitl"><span>17% with vendors</span><span>83% researching alone</span></div>
-  <p class="src rv" style="--d:3">Source: Gartner survey of B2B buyers.</p>
+<section class="section paper">
+ <div class="wrap split center-y">
+  <div>
+   <p class="eyebrow">Why more content is not enough</p>
+   <h2>Publishing more does not help if it answers the wrong questions.</h2>
+   <p class="lead">Many SaaS teams already produce plenty of content. The gap is usually upstream and downstream of production.</p>
+  </div>
+  <ul class="tick">
+   <li><strong>Before production:</strong> nobody has mapped which buyer questions, objections and comparisons actually influence decisions.</li>
+   <li><strong>During production:</strong> content describes features instead of showing real workflows and trade-offs.</li>
+   <li><strong>After production:</strong> videos sit on one channel, are not built into the website or sales process, and are judged on views alone.</li>
+  </ul>
  </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
- <p class="eyebrow rv" style="--c:var(--p)">The problem</p>
- <h2 class="rv" style="--d:1">Buyers pick a favourite before they ever call you. Is it you?</h2>
- <p class="lead rv" style="--d:2">Most SaaS teams reach out to us when they notice one of these:</p>
- <div class="ctx fx-flip">
-  <div class="cx rv" style="--d:1"><div class="vslot sm" data-v="P01" data-title="Problem 1"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Problem 1</span><span class="vid">P01</span></div></div><q>Our traffic is fine. Our demos aren't.</q></div>
-  <div class="cx rv" style="--d:2"><div class="vslot sm" data-v="P02" data-title="Problem 2"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Problem 2</span><span class="vid">P02</span></div></div><q>Paid ads cost more every month.</q></div>
-  <div class="cx rv" style="--d:3"><div class="vslot sm" data-v="P03" data-title="Problem 3"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Problem 3</span><span class="vid">P03</span></div></div><q>Our product takes too long to explain.</q></div>
-  <div class="cx rv" style="--d:4"><div class="vslot sm" data-v="P04" data-title="Problem 4"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Problem 4</span><span class="vid">P04</span></div></div><q>ChatGPT recommends our competitor.</q></div>
-  <div class="cx rv" style="--d:5"><div class="vslot sm" data-v="P05" data-title="Problem 5"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Problem 5</span><span class="vid">P05</span></div></div><q>We're launching, and nobody gets it yet.</q></div>
+<section class="section" id="capabilities">
+ <div class="wrap">
+  <p class="eyebrow">What we do</p>
+  <h2 class="narrow">Four connected capabilities. One focused growth operation.</h2>
+  <p class="lead">You are not buying a pile of videos. You are buying a working system that decides what deserves to be made, makes it well, gets it in front of the right buyers and learns from the results.</p>
+  <div class="grid g4" style="margin-top:32px">
+   <article class="card link-card cap-card reveal" style="--c:var(--blue)"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div><h3><a class="stretch" href="/services/buyer-intelligence/">Buyer intelligence</a></h3><p class="mut">Research the questions, objections and comparisons that shape buying decisions, and turn them into a prioritised roadmap.</p><span class="more" aria-hidden="true">Explore</span></article>
+   <article class="card link-card cap-card reveal" style="--c:var(--orange)"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></div><h3><a class="stretch" href="/services/video-production/">Expert-led video production</a></h3><p class="mut">Turn the knowledge inside your team into demonstrations, comparisons and education that buyers trust.</p><span class="more" aria-hidden="true">Explore</span></article>
+   <article class="card link-card cap-card reveal" style="--c:#C98E00"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div><h3><a class="stretch" href="/services/organic-distribution/">Organic distribution</a></h3><p class="mut">Adapt each asset for YouTube, search, LinkedIn, your website and sales follow-ups, so buyers can actually find it.</p><span class="more" aria-hidden="true">Explore</span></article>
+   <article class="card link-card cap-card reveal" style="--c:var(--ink)"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></div><h3><a class="stretch" href="/services/performance-intelligence/">Performance intelligence</a></h3><p class="mut">Measure what content contributes to the buying journey, and use it to decide what to make next.</p><span class="more" aria-hidden="true">Explore</span></article>
+  </div>
  </div>
-</div></section>
+</section>
 
-<section class="tint" id="make"><div class="wrap">
- <p class="eyebrow rv" style="--c:var(--s)">What we make</p>
- <h2 class="rv" style="--d:1">We make videos. We also make sure they get found.</h2>
- <p class="lead rv" style="--d:2">Videos that help buyers understand, compare and choose your software.</p>
- <div class="make fx-wipe">
-  <div class="mk rv" style="--d:1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div class="vslot sm" data-v="W01" data-title="Format · Product walkthroughs"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Format · Product walkthroughs</span><span class="vid">W01</span></div></div><h3>Product walkthroughs</h3><p>Your product, explained the way your best salesperson would.</p></div>
-  <div class="mk rv" style="--d:2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 12h8M13 12h8"/></svg></span><div class="vslot sm" data-v="W02" data-title="Format · Comparisons"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Format · Comparisons</span><span class="vid">W02</span></div></div><h3>Comparisons</h3><p>"You vs competitor" and "best tools for…" videos for buyers building a shortlist.</p></div>
-  <div class="mk rv" style="--d:3"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span><div class="vslot sm" data-v="W03" data-title="Format · How-tos and explainers"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Format · How-tos and explainers</span><span class="vid">W03</span></div></div><h3>How-tos and explainers</h3><p>Answers to the questions buyers search before they know your name.</p></div>
-  <div class="mk rv" style="--d:4"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></svg></span><div class="vslot sm" data-v="W04" data-title="Format · Launches and shorts"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Format · Launches and shorts</span><span class="vid">W04</span></div></div><h3>Launches and shorts</h3><p>Launch videos, plus short clips for LinkedIn and YouTube Shorts from every long video.</p></div>
+<section class="section paper">
+ <div class="wrap">
+  <p class="eyebrow">Proof of work</p>
+  <h2 class="narrow">We show our thinking, not just our editing.</h2>
+  <p class="lead">Goat Factor is new, so we will not show logos or results we do not have. Here is independent work that shows how we research and build.</p>
+  <div class="grid g2" style="margin-top:32px">
+   <article class="card link-card reveal"><p class="pill orange">Independent research</p><h3><a class="stretch" href="/lab/video-results-in-saas-comparison-searches/">How often do SaaS comparison searches show video?</a></h3><p class="mut">We analysed nearly 22,000 US "vs" searches around three well-known SaaS products. Among those with at least 100 monthly searches, 97% showed a video result.</p><span class="more" aria-hidden="true">Read the study</span></article>
+   <article class="card link-card reveal"><p class="pill">Independent demonstration</p><h3><a class="stretch" href="/work/why-youtube-matters-for-b2b-software/">Why YouTube matters for B2B software</a></h3><p class="mut">A 68-second LinkedIn film built from real keyword data, showing where comparison searches lead buyers. Research, script, design and edit by Goat Factor.</p><span class="more" aria-hidden="true">See the project</span></article>
+  </div>
  </div>
- <p class="cam rv l"><b>Who's on camera?</b> Your choice: someone from your team, a presenter from ours, or no face at all, just screen and voice.</p>
- <p class="search rv r"><b>Made to be found.</b> Our SEO and AI search work is there for one reason: so the right buyers find your videos on YouTube, Google and tools like ChatGPT.</p>
-</div></section>
+</section>
 
-
-<div class="marq m2" aria-hidden="true"><div class="tr"><span>Cue</span><span>Shoot</span><span>Play</span><span>Replay</span><span>Cue</span><span>Shoot</span><span>Play</span><span>Replay</span><span>Cue</span><span>Shoot</span><span>Play</span><span>Replay</span><span>Cue</span><span>Shoot</span><span>Play</span><span>Replay</span></div></div>
-<section class="dark spot" id="how"><div class="wrap">
- <p class="eyebrow rv" style="--c:var(--p)">How it works</p>
- <h2 class="rv" style="--d:1">Cue. Shoot. Play. Replay.</h2>
- <p class="lead rv" style="--d:2">Four moves behind every video we make.</p>
- <div class="steps fx-skew">
-  <div class="sp rv" style="--d:1"><b><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>01</b><div class="vslot sm dk" data-v="S01" data-title="Cue"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Cue</span><span class="vid">S01</span></div></div><h3>Cue</h3><p>Cue the buyer question your customers are asking.</p></div>
-  <div class="sp rv" style="--d:2"><b><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5L21 7.5v9l-5.5-3"/></svg>02</b><div class="vslot sm dk" data-v="S02" data-title="Shoot"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Shoot</span><span class="vid">S02</span></div></div><h3>Shoot</h3><p>Shoot the answer, clear and to the point.</p></div>
-  <div class="sp rv" style="--d:3"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5L15.5 12L10 15.5Z"/></svg>03</b><div class="vslot sm dk" data-v="S03" data-title="Play"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Play</span><span class="vid">S03</span></div></div><h3>Play</h3><p>Play it where buyers look: YouTube, Google and AI.</p></div>
-  <div class="sp rv" style="--d:4"><b><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>04</b><div class="vslot sm dk" data-v="S04" data-title="Replay"><div class="ph"><span class="scan"></span><span class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5L19 12L7 19.5Z"/></svg></span><span class="vt">Replay</span><span class="vid">S04</span></div></div><h3>Replay</h3><p>Replay the data and make the next one better.</p></div>
+<section class="section dark grid-bg" id="method">
+ <div class="wrap">
+  <p class="eyebrow">How we work</p>
+  <h2>Cue. Shoot. Play. Replay.</h2>
+  <p class="lead">A repeatable operating method. Each cycle starts with buyers and ends with evidence that shapes the next cycle.</p>
+  <div class="method" style="margin-top:32px">
+   <div><p class="role">Intelligence</p><h3>Cue</h3><p>Find the buyer questions, objections and competitor gaps worth answering.</p></div>
+   <div><p class="role">Production</p><h3>Shoot</h3><p>Combine real product expertise, storytelling and AI-assisted execution.</p></div>
+   <div><p class="role">Distribution</p><h3>Play</h3><p>Reach relevant buyers across search, video, social, your website and sales.</p></div>
+   <div><p class="role">Optimization</p><h3>Replay</h3><p>Use performance data and buyer feedback to improve the next decisions.</p></div>
+  </div>
+  <p style="margin-top:28px"><a class="textlink" href="/how-we-work/">See the full method and what happens at each stage</a></p>
  </div>
-</div></section>
+</section>
 
-<section id="who"><div class="wrap">
- <p class="eyebrow rv" style="--c:var(--a)">Who it's for</p>
- <h2 class="rv" style="--d:1">For SaaS teams whose product is better than their marketing.</h2>
- <p class="lead rv" style="--d:2">You've built something great. Buyers just haven't seen it yet. We fix that.</p>
- <div class="who">
-  <div class="wc yes rv l" style="--d:1"><h3>Who we work with</h3><p>Founders and marketing heads at B2B SaaS companies.</p></div>
-  <div class="wc no rv r" style="--d:1"><h3>Not for you if</h3><p>You want one viral video, paid ads or results in two weeks.</p></div>
+<section class="section">
+ <div class="wrap split">
+  <div>
+   <p class="eyebrow">Why Goat Factor in the age of AI</p>
+   <h2>Anyone can make a video now. That is not the hard part.</h2>
+   <p class="lead">AI tools have made production faster and cheaper, including for us. What still decides whether content works is everything around it.</p>
+   <p class="quote" style="margin-top:28px">We use AI to produce faster. We use evidence to decide what deserves to be produced.</p>
+  </div>
+  <div class="card reveal">
+   <h3>The decisions that matter</h3>
+   <ul class="tick">
+    <li>Which buyers to focus on, and which problems they will pay to solve</li>
+    <li>Which questions actually influence a shortlist</li>
+    <li>What competitors are missing or explaining badly</li>
+    <li>What real evidence your product can show</li>
+    <li>How your experts should explain it, in their own words</li>
+    <li>Where each asset should live, and how to judge it</li>
+   </ul>
+   <p class="mut small">Our edge is not access to AI. It is research, product understanding, creative judgement, distribution and accountability, working together.</p>
+  </div>
  </div>
-</div></section>
+</section>
 
-<section class="tint"><div class="wrap">
- <p class="eyebrow rv" style="--c:var(--s)">Our promises</p>
- <h2 class="rv" style="--d:1">What you get when you work with us.</h2>
- <p class="lead rv" style="--d:2">Six things we hold ourselves to on every video.</p>
- <div class="prom fx-pop">
-  <div class="pr rv" style="--d:1"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>No fluff. Just the good stuff.</h3><p>Clear, short, to the point.</p></div>
-  <div class="pr rv" style="--d:2"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>Your script, your sign-off.</h3><p>Nothing goes live without your yes.</p></div>
-  <div class="pr rv" style="--d:3"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>Numbers, not narratives.</h3><p>A clear report every month.</p></div>
-  <div class="pr rv" style="--d:4"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>Every video beats the last.</h3><p>We learn from each one.</p></div>
-  <div class="pr rv" style="--d:5"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>Your channel, your content, your call.</h3><p>You own everything we make.</p></div>
-  <div class="pr rv" style="--d:6"><span class="d"><svg viewBox="0 0 24 24"><path class="chk" d="M5 12.5L10 17L19 7"/></svg></span><h3>Big on results, small on hype.</h3><p>No inflated promises.</p></div>
+<section class="section paper">
+ <div class="wrap">
+  <p class="eyebrow">The engagement</p>
+  <h2 class="narrow">Start with a focused 90-day program.</h2>
+  <p class="lead">An initial engagement that builds the foundation, ships the highest-priority content and reviews what it changed. It is a starting point, not a promise of growth inside 90 days.</p>
+  <div class="phases" style="margin-top:32px">
+   <div class="phase reveal"><p class="days">Days 1 to 30</p><h3>Intelligence and foundation</h3><p class="mut">Learn the product, research buyers and competitors, audit channels, set baselines and agree the roadmap.</p></div>
+   <div class="phase reveal"><p class="days">Days 31 to 60</p><h3>Production and distribution</h3><p class="mut">Produce the highest-priority content, publish it with intent and build it into your site and sales touchpoints.</p></div>
+   <div class="phase reveal"><p class="days">Days 61 to 90</p><h3>Measurement and optimization</h3><p class="mut">Review performance and buyer signals, improve what is worth improving and plan the next cycle.</p></div>
+  </div>
+  <div class="btn-row" style="margin-top:32px"><a class="btn btn-ink" href="/90-day-growth-program/">Explore the 90-day program</a><a class="textlink" href="/buyer-intelligence-audit/">Or start with a paid audit</a></div>
  </div>
-</div></section>
+</section>
 
-<section class="end rvend spot" id="start"><div class="endbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">
- <h2><span class="w" style="--i:0">Let's</span> <span class="w" style="--i:1">get</span> <span class="w" style="--i:2">your</span> <span class="w" style="--i:3">goat</span> <span class="w" style="--i:4">to</span> <span class="w" style="--i:5">market.</span></h2>
- <p class="lead rv" style="--d:2">Your next customer is about to press play. Let's make sure it's your video.</p>
- <div class="btns"><a class="btn ink" href="#">Book a Sample</a><a class="btn line" href="#">Talk to us</a></div>
-</div></section>
+<section class="section">
+ <div class="wrap split center-y">
+  <div>
+   <p class="eyebrow">Founder-led</p>
+   <h2>You work directly with the person doing the thinking.</h2>
+   <p class="lead">Goat Factor is a specialist, founder-led business, not a large agency. Pavan works hands-on in SEO, GEO and organic growth for B2B SaaS, and builds the research, video and AI workflows behind every engagement.</p>
+   <p><a class="textlink" href="/about/">Why Goat Factor exists</a></p>
+  </div>
+  <div class="card reveal">
+   <h3>Who we work with</h3>
+   <ul class="tick">
+    <li>B2B SaaS companies with an established product and real customers</li>
+    <li>Competitive categories where buyers compare options</li>
+    <li>Products that need explaining, demonstrating or comparing</li>
+    <li>Teams that can give us access to product experts</li>
+    <li>Marketing teams who want a focused video-led growth operation</li>
+   </ul>
+   <h3 style="margin-top:20px">Probably not a fit</h3>
+   <ul class="tick cross">
+    <li>One-off brand films or viral video projects</li>
+    <li>Pre-launch products with no customers yet</li>
+    <li>Anyone looking for guaranteed rankings or leads</li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-<footer>
- <a class="logo" href="#"><svg viewBox="0 0 120 120"><rect x="8" y="34" width="104" height="70" rx="20" fill="#171A22"/><path d="M50 52L80 68L50 84Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M43 54C36 32 24 18 8 20C22 28 34 38 57 52Z" fill="#FF642D"/><path d="M53 55C52 30 44 13 27 7C42 22 51 36 68 55Z" fill="#FF642D"/><circle cx="60" cy="64" r="3.6" fill="#171A22"/></svg><span>goat<em>factor</em></span></a>
- <span>Videos for B2B SaaS · goatfactor.co</span>
-</footer>
+<section class="section paper">
+ <div class="wrap">
+  <p class="eyebrow">Insights</p>
+  <h2>Thinking we are happy to be judged on.</h2>
+  <div class="grid g3"><article class="card link-card reveal"><p class="pill">Article</p><h3><a class="stretch" href="/insights/how-ai-discovery-changes-software-marketing/">How AI-powered discovery changes software marketing</a></h3><p class="mut">Buyers now research with AI. Clear, credible, accessible information matters more than tricks.</p><span class="more" aria-hidden="true">Read more</span></article><article class="card link-card reveal"><p class="pill">Article</p><h3><a class="stretch" href="/insights/measuring-video-assisted-conversions-in-b2b-saas/">How to measure video-assisted conversions</a></h3><p class="mut">Separate direct, assisted and correlated evidence, and pick signals that relate to buying.</p><span class="more" aria-hidden="true">Read more</span></article><article class="card link-card reveal"><p class="pill">Article</p><h3><a class="stretch" href="/insights/saas-video-production-is-becoming-commoditized/">SaaS video production is becoming a commodity</a></h3><p class="mut">AI is making production cheap. The value moves to research, expertise, distribution and measurement.</p><span class="more" aria-hidden="true">Read more</span></article></div>
+  <p style="margin-top:24px"><a class="textlink" href="/insights/">All insights</a></p>
+ </div>
+</section>
 
-<script>
-(()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='bigN')count(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,#spl,.rvend').forEach(el=>io.observe(el));
-function count(el){const n=el.firstChild;if(reduce){return}let t0=null;const step=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(17*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(step)};n.textContent='0%';requestAnimationFrame(step)}
-const pt=document.getElementById('pt');
-addEventListener('scroll',()=>{const h=document.documentElement;pt.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
-if(!reduce&&matchMedia('(hover:hover)').matches){const sc=document.querySelector('.screen');sc.style.transition='transform .2s';document.querySelector('.hero').addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;sc.style.transform=`perspective(800px) rotateX(${(y*-6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`});document.querySelector('.hero').addEventListener('pointerleave',()=>{sc.style.transform=''})}
-})();
-</script>
+<section class="section">
+ <div class="wrap narrow faq">
+  <p class="eyebrow">Questions</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Why should we hire Goat Factor instead of using AI internally?</summary><div>You should use AI internally, and we do too. The hard part is deciding which buyers, questions and evidence matter, getting your experts' knowledge into a clear story, distributing it well and judging the results honestly. That is the work we take on.</div></details>
+  <details><summary>How are you different from a video production agency?</summary><div>A production agency starts with a brief you write. We start with buyer research, decide with you what deserves to be made, produce it, distribute it and measure what it contributed. Video is our medium, not the whole job.</div></details>
+  <details><summary>Do our founders need to appear on camera?</summary><div>No. Many videos work best as screen-led walkthroughs with voice. When a founder or expert on camera adds credibility, we help plan and run a short, efficient recording.</div></details>
+  <details><summary>Do you guarantee leads or rankings?</summary><div>No. Nobody can honestly guarantee rankings, AI citations or leads. We commit to a clear process, sensible priorities, quality work and transparent reporting on what changed.</div></details>
+  <details><summary>Who owns the finished content?</summary><div>You do. Final videos and written assets are yours to use. We may ask to show non-confidential work in our portfolio, and only with your written permission.</div></details>
+  <p style="margin-top:20px"><a class="textlink" href="/how-we-work/#faq">More questions about how we work</a></p>
+ </div>
+</section>
 
-<script>
-(()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-// split h2 into words
-document.querySelectorAll('h2.rv').forEach(h=>{const w=h.textContent.trim().split(/\s+/);h.innerHTML=w.map((x,i)=>`<span class="ww" style="--j:${i}">${x}</span>`).join(' ')});
-// observe extra elements
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);if(e.target.classList.contains('eyebrow'))scramble(e.target)}}),{threshold:.2});
-document.querySelectorAll('.steps,h2.rv,.eyebrow').forEach(el=>io2.observe(el));
-const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));io3.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.fx-wipe').forEach(el=>io3.observe(el));
-// eyebrow scramble
-function scramble(el){if(reduce)return;const txt=el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&';let f=0;const n=txt.length;const id=setInterval(()=>{el.textContent=txt.split('').map((c,i)=>i<f/2||c===' '?c:ch[(i*7+f)%ch.length]).join('');f++;if(f>n*2+2){clearInterval(id);el.textContent=txt}},28)}
-// sticky shrink
-const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('shrink',scrollY>40),{passive:true});
-if(reduce)return;
-// typing title in hero player
-const tt=document.querySelector('.screen .tt');if(tt){const small=tt.querySelector('small').outerHTML;const full=tt.textContent.replace(tt.querySelector('small').textContent,'').trim();let i=0;tt.innerHTML=small+'<span class="ty"></span><span class="caret"></span>';const ty=tt.querySelector('.ty');setTimeout(function step(){ty.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,28+((i*37)%40))},1300)}
-// spotlight
-document.querySelectorAll('.spot').forEach(sec=>sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--mx',(e.clientX-r.left)+'px');sec.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-if(!fine)return;
-// magnetic buttons
-document.querySelectorAll('.btn').forEach(b=>{b.classList.add('magnet');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
-// 3D tilt on cards
-document.querySelectorAll('.cx,.mk,.pr,.sw,.sp').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
-// parallax blobs
-const blobs=[...document.querySelectorAll('.blob')];addEventListener('scroll',()=>{const y=scrollY;blobs.forEach((b,i)=>b.style.translate=`0 ${y*(.15+i*.1)}px`)},{passive:true});
-})();
-// Video slots: videos/<id>.mp4 replaces the placeholder and plays only while on screen
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.25});
-document.querySelectorAll('[data-v]').forEach(el=>{const id=el.dataset.v.toLowerCase();const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.src='videos/'+id+'.mp4';v.setAttribute('aria-label',el.dataset.title||'Video');
- v.addEventListener('loadeddata',()=>{v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
-  if(el.classList.contains('player')){const sc=el.querySelector('.screen');sc.innerHTML='';sc.appendChild(v)}else{el.querySelector('.ph')?.remove();el.appendChild(v)}vio.observe(v)},{once:true});v.load()});
-</script>
-</body></html>
+<section class="section tight"><div class="wrap"><div class="cta-band reveal"><div><h2>Talk through your product and buyers.</h2><p>A 30-minute strategy call to see whether a video-led approach fits your situation. No pitch deck, no free production.</p></div><div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div></div></section>
+</main><footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand"><a class="brand" href="/" aria-label="Goat Factor home"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="8" y="34" width="104" height="70" rx="20" fill="#FFFFFF"/><path d="M50 52L80 68L50 84Z" fill="#171A22" stroke="#171A22" stroke-width="9" stroke-linejoin="round"/><path d="M43 54C36 32 24 18 8 20C22 28 34 38 57 52Z" fill="#FF642D"/><path d="M53 55C52 30 44 13 27 7C42 22 51 36 68 55Z" fill="#FF642D"/><circle cx="60" cy="64" r="3.6" fill="#FFFFFF"/></svg><span>goat<em>factor</em></span></a><p style="margin-top:14px;max-width:34ch">Video-led organic growth for B2B SaaS. Cue. Shoot. Play. Replay.</p></div><div><h2>Services</h2><ul><li><a href="/services/">All services</a></li><li><a href="/services/buyer-intelligence/">Buyer intelligence</a></li><li><a href="/services/video-production/">Video production</a></li><li><a href="/services/organic-distribution/">Organic distribution</a></li><li><a href="/services/performance-intelligence/">Performance intelligence</a></li></ul></div><div><h2>Engage</h2><ul><li><a href="/how-we-work/">How we work</a></li><li><a href="/90-day-growth-program/">90-day growth program</a></li><li><a href="/buyer-intelligence-audit/">Buyer intelligence audit</a></li><li><a href="/book-a-call/">Book a strategy call</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h2>Proof</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/lab/">Goat Factor Lab</a></li><li><a href="/insights/">Insights</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div></div><div class="foot-bottom"><span>&copy; 2026 Goat Factor</span><span>Founder-led. Built on research, video and evidence.</span></div></div></footer><script src="/assets/js/site.js?v=20261203" defer></script></body></html>
