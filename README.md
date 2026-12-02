@@ -56,7 +56,7 @@ None is installed. Buttons carry `data-track` names (for example `cta_book_call_
 ## Deploying and rolling back
 
 - Work on a branch, build and check locally with `python3 -m http.server` from the repository root, then merge to `main`.
-- The original one-page site is preserved at tag `v1-homepage`. To roll back: `git checkout main && git reset --hard v1-homepage && git push --force-with-lease` (only if the new site has a serious problem).
+- The original one-page site is preserved on the `backup-v1-homepage` branch. To roll back, point `main` back at it (only if the new site has a serious problem), or switch GitHub Pages to deploy from that branch.
 
 ## Still to verify before launch
 
