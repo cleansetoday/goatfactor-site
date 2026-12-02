@@ -54,7 +54,7 @@
   "desc": "A 56-second film explaining Goat Factor's operating method for video-led organic growth, with illustrative examples.",
   "w": 1920,
   "h": 1080,
-  "duration": "PT56S",
+  "duration": "PT1M",
   "schema": true,
   "src": "/assets/video/method.mp4",
   "poster": "/assets/video/method.jpg",
@@ -69,6 +69,16 @@
   "schema": true,
   "src": "/assets/video/ytcase.mp4",
   "poster": "/assets/video/ytcase.jpg",
+  "date": "2026-12-03"
+ },
+ "loop": {
+  "title": "Cue. Shoot. Play. Replay. The Goat Factor loop",
+  "desc": "An eight-second loop showing the four stages of the Goat Factor method and how Replay feeds the next Cue.",
+  "w": 1920,
+  "h": 1080,
+  "duration": "PT8S",
+  "src": "/assets/video/loop.mp4",
+  "poster": "/assets/video/loop.jpg",
   "date": "2026-12-03"
  }
 }

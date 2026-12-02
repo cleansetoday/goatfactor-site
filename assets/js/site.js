@@ -56,6 +56,16 @@
       setBtn(v);
     });
     v.addEventListener('play', function () { setBtn(v); });
+    if (!v.hasAttribute('data-autoplay')) {
+      var marks = {};
+      v.addEventListener('play', function () { if (!marks.s) { marks.s = 1; track('video_start', { video: v.dataset.name || '' }); } });
+      v.addEventListener('timeupdate', function () {
+        if (!v.duration) return;
+        var pc = v.currentTime / v.duration * 100;
+        [25, 50, 75].forEach(function (m) { if (pc >= m && !marks[m]) { marks[m] = 1; track('video_progress', { video: v.dataset.name || '', percent: m }); } });
+      });
+      v.addEventListener('ended', function () { track('video_complete', { video: v.dataset.name || '' }); });
+    }
     v.addEventListener('pause', function () { setBtn(v); });
   });
   if ('IntersectionObserver' in window) {

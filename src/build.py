@@ -101,7 +101,7 @@ def header(cur):
             items.append('<li><a href="%s"%s>%s</a></li>' % (href, ' aria-current="page"' if active else '', esc(label)))
     items.append('<li class="cta-li"><a href="/book-a-call/" data-track="cta_book_call_nav">Book a call</a></li>')
     return ('<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav">'
-            '<a class="brand" href="/" aria-label="Goat Factor home">%s<span>goat<em>factor</em></span></a>'
+            '<a class="brand" href="/" aria-label="goatfactor home">%s<span>goat<em>factor</em></span></a>'
             '<button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>'
             '<nav aria-label="Main"><ul class="menu" id="menu">%s</ul></nav></div></header>') % (LOGO.format(f='#171A22', t='#fff'), ''.join(items))
 
@@ -115,7 +115,7 @@ def footer():
     ]
     c = ''.join('<div><h2>%s</h2><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in ls)) for h, ls in cols)
     return ('<footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand">'
-            '<a class="brand" href="/" aria-label="Goat Factor home">%s<span>goat<em>factor</em></span></a>'
+            '<a class="brand" href="/" aria-label="goatfactor home">%s<span>goat<em>factor</em></span></a>'
             '<p style="margin-top:14px;max-width:34ch">Video-led organic growth for B2B SaaS. Cue. Shoot. Play. Replay.</p></div>%s</div>'
             '<div class="foot-bottom"><span>&copy; %d Goat Factor</span><span>Founder-led. Built on research, video and evidence.</span></div></div></footer>') % (LOGO.format(f='#FFFFFF', t='#171A22'), c, datetime.date.today().year)
 
@@ -166,9 +166,9 @@ def cards_for(paths, index, cls='g3'):
 
 def cta_band(kind='call'):
     if kind == 'audit':
-        return ('<div class="cta-band reveal"><div><h2>Start with evidence, not guesses.</h2><p>The audit gives you a prioritised view of what your buyers need to see before you commit to a bigger programme.</p></div>'
+        return ('<div class="cta-band reveal"><div><h2>Start with evidence, not guesses.</h2><p>See what your buyers need before committing to a bigger program.</p></div>'
                 '<div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div>')
-    return ('<div class="cta-band reveal"><div><h2>Talk through your product and buyers.</h2><p>A 30-minute strategy call to see whether a video-led approach fits your situation. No pitch deck, no free production.</p></div>'
+    return ('<div class="cta-band reveal"><div><h2>See where buyers lose sight of you.</h2><p>A 30-minute strategy call about your product, your buyers and whether we fit.</p></div>'
             '<div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div>')
 
 
@@ -179,6 +179,7 @@ def render(p, index, arts):
     body = re.sub(r'\{\{cards2 (.*?)\}\}', lambda m: cards_for([x.strip() for x in m.group(1).split(',')], index, 'g2'), body)
     body = body.replace('{{cta}}', cta_band()).replace('{{cta_audit}}', cta_band('audit'))
     body = re.sub(r'\{\{insights (\d+)\}\}', lambda m: cards_for([a['path'] for a in arts[:int(m.group(1))]], index), body)
+    body = re.sub(r'\{\{insightlist (\d+)\}\}', lambda m: '<ul class="ilist">' + ''.join('<li><a href="%s">%s</a><span>%s</span></li>' % (a['path'], a.get('card_title') or a['title'].split(' | ')[0], a.get('category','Insight')) for a in arts[:int(m.group(1))]) + '</ul>', body)
     body = body.replace('{{insights_all}}', cards_for([a['path'] for a in arts], index))
     body = body.replace('{{AUTHOR}}', esc(SITE['AUTHOR']))
     # booking block
@@ -189,7 +190,7 @@ def render(p, index, arts):
         book = '<div class="form-status info">Online booking is being set up and will open here shortly.%s</div>' % (
             ' In the meantime, email <a href="mailto:%s">%s</a>.' % (SITE['CONTACT_EMAIL'], SITE['CONTACT_EMAIL']) if SITE['CONTACT_EMAIL'] else '')
     body = body.replace('{{booking}}', book)
-    email = '<a href="mailto:%s">%s</a>' % (SITE['CONTACT_EMAIL'], SITE['CONTACT_EMAIL']) if SITE['CONTACT_EMAIL'] else 'the contact form on this page'
+    email = '<a href="mailto:%s">%s</a>' % (SITE['CONTACT_EMAIL'], SITE['CONTACT_EMAIL']) if SITE['CONTACT_EMAIL'] else 'the <a href="/contact/">contact page</a>'
     body = body.replace('{{email}}', email)
 
     title = p['title'] if p['path'] == '/' else '%s | Goat Factor' % p['title']

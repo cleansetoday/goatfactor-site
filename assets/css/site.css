@@ -257,3 +257,19 @@ th{font:700 13px var(--font-ui);letter-spacing:.04em;text-transform:uppercase;co
 .page-hero.dark .btn-line{color:#fff}
 .page-hero.dark .btn-line:hover{background:#fff;color:var(--ink)}
 .page-hero.dark a:not(.btn){color:#fff}
+/* revision-2 */
+.big-line{font-family:Outfit,sans-serif;font-weight:700;font-size:1.3rem;line-height:1.25;margin:0 0 8px}
+.pains>div{border-top:2px solid var(--ink);padding-top:18px}
+.outputs{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
+.outputs li{font-size:1.08rem;display:flex;gap:14px;align-items:baseline}
+.outputs b{font-family:Outfit,sans-serif;min-width:78px}
+.small-list li{margin:8px 0}
+.contrast .card{padding:28px}
+.ilist{list-style:none;padding:0;margin:8px 0 0}
+.ilist li{border-top:1px solid rgba(23,26,34,.12);padding:16px 0}
+.ilist a{font-family:Outfit,sans-serif;font-weight:700;font-size:1.08rem;color:inherit;text-decoration:none;display:block}
+.ilist a:hover{color:var(--blue)}
+.ilist span{font-size:.85rem;opacity:.65}
+.narrow{max-width:22ch}
+section.section{padding-block:clamp(72px,10vw,128px)}
+section.section.tight{padding-block:clamp(40px,6vw,72px)}
