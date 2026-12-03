@@ -20,7 +20,7 @@ SITE = {
     'CONTACT_EMAIL': 'play@goatfactor.co',    # e.g. hello@goatfactor.co once Zoho Mail is set up
     'FORM_ENDPOINT': 'https://api.web3forms.com/submit',    # e.g. https://api.web3forms.com/submit
     'FORM_KEY': '5b403149-dbc1-455f-b0fd-8b2dde5ad6cd',         # public access key for the form service, if it needs one
-    'AUTHOR': 'Pavan',      # founder name as it should appear publicly
+    'AUTHOR': 'Pavan Nittur',      # founder name as it should appear publicly
 }
 TODAY = datetime.date.today().isoformat()
 
@@ -41,7 +41,7 @@ NAV = [
     ('How We Work', '/how-we-work/', [
         ('/how-we-work/', 'Cue. Shoot. Play. Replay.', 'Our process'),
         ('/90-day-growth-program/', '90-day program', 'The main engagement'),
-        ('/video-marketing-audit/', 'Opportunity Audit', 'A paid first step'),
+        ('/video-marketing-audit/', 'Opportunity Audit', 'Offered after a strategy call'),
     ]),
     ('Research', '/lab/', None),
     ('Insights', '/insights/', None),
