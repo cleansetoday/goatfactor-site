@@ -15,7 +15,8 @@ SITE = {
     'url': 'https://goatfactor.co',
     'tagline': 'Video-led organic growth for B2B SaaS',
     # ---- Fill these in when they exist (see README). Empty means "not connected yet". ----
-    'BOOKING_URL': 'https://goatfactor.zohobookings.in/507888000000030046',      # e.g. a Google Calendar appointment schedule or Cal.com link
+    'BOOKING_URL': 'https://goatfactor.zohobookings.in/507888000000030046',
+    'BOOKING_EMBED': 'https://goatfactor.zohobookings.in/portal-embed#/507888000000030046',      # e.g. a Google Calendar appointment schedule or Cal.com link
     'CONTACT_EMAIL': 'play@goatfactor.co',    # e.g. hello@goatfactor.co once Zoho Mail is set up
     'FORM_ENDPOINT': '',    # e.g. https://api.web3forms.com/submit
     'FORM_KEY': '',         # public access key for the form service, if it needs one
@@ -185,7 +186,7 @@ def render(p, index, arts):
     # booking block
     if SITE['BOOKING_URL']:
         book = ('<p><a class="btn btn-primary" href="%s" target="_blank" rel="noopener" data-track="booking_open">Choose a time</a></p>'
-                '<iframe src="%s" title="Book a strategy call" style="width:100%%;min-height:720px;border:1px solid #E4E5E8;border-radius:16px" loading="lazy"></iframe>') % (esc(SITE['BOOKING_URL']), esc(SITE['BOOKING_URL']))
+                '<iframe src="%s" title="Book a strategy call" style="width:100%%;min-height:720px;border:1px solid #E4E5E8;border-radius:16px" loading="lazy"></iframe>') % (esc(SITE['BOOKING_URL']), esc(SITE.get('BOOKING_EMBED') or SITE['BOOKING_URL']))
     else:
         book = '<div class="form-status info">Online booking is being set up and will open here shortly.%s</div>' % (
             ' In the meantime, email <a href="mailto:%s">%s</a>.' % (SITE['CONTACT_EMAIL'], SITE['CONTACT_EMAIL']) if SITE['CONTACT_EMAIL'] else '')
