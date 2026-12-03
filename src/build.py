@@ -112,7 +112,7 @@ def footer():
         ('Services', [('/services/', 'All services'), ('/services/buyer-intelligence/', 'Buyer & Competitor Research'), ('/services/video-production/', 'SaaS Video Production'), ('/services/saas-youtube-marketing/', 'SaaS YouTube Marketing'), ('/services/organic-distribution/', 'Video SEO & Distribution'), ('/services/performance-intelligence/', 'Content & Conversion Tracking')]),
         ('Engage', [('/how-we-work/', 'How we work'), ('/90-day-growth-program/', '90-day program'), ('/video-marketing-audit/', 'Opportunity Audit'), ('/book-a-call/', 'Book a strategy call'), ('/contact/', 'Contact')]),
         ('Proof', [('/lab/', 'Goat Factor Lab'), ('/insights/', 'Insights')]),
-        ('Company', [('/about/', 'About'), ('/privacy-policy/', 'Privacy policy'), ('/terms/', 'Terms of use')]),
+        ('Company', [('/about/', 'About'), ('/ai-info/', 'AI information'), ('/privacy-policy/', 'Privacy policy'), ('/terms/', 'Terms of use')]),
     ]
     c = ''.join('<div><h2>%s</h2><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in ls)) for h, ls in cols)
     return ('<footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand">'
