@@ -515,3 +515,21 @@ section.section>.wrap>p.mut{max-width:62ch}
     clip-path:polygon(38% 0,62% 0,62% calc(100% - 14px),100% calc(100% - 14px),50% 100%,0 calc(100% - 14px),38% calc(100% - 14px));
   }
 }
+
+@media (min-width:861px){
+  .flow:has(>li>ul){
+    grid-template-rows:auto auto 1fr;
+    row-gap:8px;
+    padding-top:calc(var(--node) + 16px);
+  }
+  .flow:has(>li>ul)>li{
+    display:grid;
+    grid-row:span 3;
+    grid-template-rows:subgrid;
+    padding-top:0;
+  }
+  .flow:has(>li>ul) .flow-icon{top:calc(-1 * (var(--node) + 16px))}
+  .flow:has(>li>ul)>li:not(:last-child)::after{top:calc(-1 * (var(--node)/2 + 24px))}
+  .flow:has(>li>ul) :is(.when,h3){margin-bottom:0}
+  .flow:has(>li>ul) ul{width:auto;margin-inline:0}
+}
