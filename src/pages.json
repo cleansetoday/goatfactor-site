@@ -9,7 +9,7 @@
  },
  "/book-a-call/": {
   "title": "Book a strategy call",
-  "noindex": true
+  "noindex": false
  },
  "/contact/": {
   "title": "Contact Goat Factor",

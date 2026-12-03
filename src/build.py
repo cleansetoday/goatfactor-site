@@ -15,7 +15,7 @@ SITE = {
     'url': 'https://goatfactor.co',
     'tagline': 'Video-led organic growth for B2B SaaS',
     # ---- Fill these in when they exist (see README). Empty means "not connected yet". ----
-    'BOOKING_URL': '',      # e.g. a Google Calendar appointment schedule or Cal.com link
+    'BOOKING_URL': 'https://goatfactor.zohobookings.in/507888000000030046',      # e.g. a Google Calendar appointment schedule or Cal.com link
     'CONTACT_EMAIL': 'play@goatfactor.co',    # e.g. hello@goatfactor.co once Zoho Mail is set up
     'FORM_ENDPOINT': '',    # e.g. https://api.web3forms.com/submit
     'FORM_KEY': '',         # public access key for the form service, if it needs one
