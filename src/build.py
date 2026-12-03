@@ -37,10 +37,7 @@ NAV = [
         ('/services/performance-intelligence/', 'Performance intelligence', 'Measure what content changes'),
         ('/services/', 'All services', 'How the four fit together'),
     ]),
-    ('Our Work', '/work/', [
-        ('/work/', 'Work', 'Projects and the thinking behind them'),
-        ('/lab/', 'Goat Factor Lab', 'Original research and experiments'),
-    ]),
+    ('Research', '/lab/', None),
     ('How We Work', '/how-we-work/', [
         ('/how-we-work/', 'Cue. Shoot. Play. Replay.', 'Our operating method'),
         ('/90-day-growth-program/', '90-day growth program', 'The main engagement'),
@@ -111,7 +108,7 @@ def footer():
     cols = [
         ('Services', [('/services/', 'All services'), ('/services/buyer-intelligence/', 'Buyer intelligence'), ('/services/video-production/', 'Video production'), ('/services/organic-distribution/', 'Organic distribution'), ('/services/performance-intelligence/', 'Performance intelligence')]),
         ('Engage', [('/how-we-work/', 'How we work'), ('/90-day-growth-program/', '90-day growth program'), ('/buyer-intelligence-audit/', 'Buyer intelligence audit'), ('/book-a-call/', 'Book a strategy call'), ('/contact/', 'Contact')]),
-        ('Proof', [('/work/', 'Our work'), ('/lab/', 'Goat Factor Lab'), ('/insights/', 'Insights')]),
+        ('Proof', [('/lab/', 'Goat Factor Lab'), ('/insights/', 'Insights')]),
         ('Company', [('/about/', 'About'), ('/privacy-policy/', 'Privacy policy'), ('/terms/', 'Terms of use')]),
     ]
     c = ''.join('<div><h2>%s</h2><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in ls)) for h, ls in cols)

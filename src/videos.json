@@ -60,17 +60,6 @@
   "poster": "/assets/video/method.jpg",
   "date": "2026-12-03"
  },
- "ytcase": {
-  "title": "Why YouTube matters for B2B software",
-  "desc": "An independent 68-second film built from Semrush US keyword data for three SaaS products, showing how often comparison searches show video results.",
-  "w": 1080,
-  "h": 1350,
-  "duration": "PT1M8S",
-  "schema": true,
-  "src": "/assets/video/ytcase.mp4",
-  "poster": "/assets/video/ytcase.jpg",
-  "date": "2026-12-03"
- },
  "loop": {
   "title": "Cue. Shoot. Play. Replay. The Goat Factor loop",
   "desc": "An eight-second loop showing the four stages of the Goat Factor method and how Replay feeds the next Cue.",

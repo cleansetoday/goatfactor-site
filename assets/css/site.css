@@ -43,7 +43,7 @@ li{margin-bottom:6px}
 .section.dark .lead,.section.dark .mut{color:#C3C7D0}
 .grid-bg{background-image:linear-gradient(rgba(23,26,34,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,26,34,.045) 1px,transparent 1px);background-size:48px 48px}
 .dark.grid-bg{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12.5px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 var(--s2)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 var(--s2)}
 .eyebrow::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--orange)}
 .dark .eyebrow{color:#C3C7D0}
 .lead{font-size:clamp(18px,1.6vw,20px);color:var(--mut);max-width:62ch}
@@ -126,7 +126,7 @@ li{margin-bottom:6px}
 .dark .card p{color:#C3C7D0}
 .num{font:700 13px var(--font-ui);letter-spacing:.08em;color:var(--orange-ink)}
 .dark .num{color:var(--orange)}
-.pill{display:inline-block;font:700 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--paper);color:var(--mut)}
+.pill{display:inline-block;font:700 13px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--paper);color:var(--mut)}
 .pill.orange{background:#FFE8DE;color:var(--orange-ink)}
 .pill.blue{background:#E1EEFA;color:var(--blue)}
 .pill.ink{background:var(--ink);color:#fff}
@@ -273,3 +273,15 @@ th{font:700 13px var(--font-ui);letter-spacing:.04em;text-transform:uppercase;co
 .narrow{max-width:22ch}
 section.section{padding-block:clamp(72px,10vw,128px)}
 section.section.tight{padding-block:clamp(40px,6vw,72px)}
+/* responsive pass */
+.textlink{display:inline-block;padding:10px 0 2px}
+.btn-row{row-gap:8px}
+.byline a,.form-note a,.mut.small a{display:inline-block;padding:6px 0}
+.cap-card p a{display:inline-block;padding:8px 0}
+.faq summary{padding-block:14px;min-height:44px}
+@media (max-width:640px){
+ #booking-inline,#booking-inline iframe{min-height:960px;height:960px!important}
+ .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
+ .stat{font-size:clamp(3.4rem,18vw,5rem)}
+ .outputs b{min-width:68px}
+}
