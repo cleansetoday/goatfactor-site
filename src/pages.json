@@ -13,7 +13,7 @@
  },
  "/contact/": {
   "title": "Contact Goat Factor",
-  "noindex": true
+  "noindex": false
  },
  "/": {
   "title": "Goat Factor | Video-led organic growth for B2B SaaS",

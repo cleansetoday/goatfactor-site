@@ -18,8 +18,8 @@ SITE = {
     'BOOKING_URL': 'https://goatfactor.zohobookings.in/507888000000030046',
     'BOOKING_EMBED': 'https://goatfactor.zohobookings.in/portal-embed#/507888000000030046',      # e.g. a Google Calendar appointment schedule or Cal.com link
     'CONTACT_EMAIL': 'play@goatfactor.co',    # e.g. hello@goatfactor.co once Zoho Mail is set up
-    'FORM_ENDPOINT': '',    # e.g. https://api.web3forms.com/submit
-    'FORM_KEY': '',         # public access key for the form service, if it needs one
+    'FORM_ENDPOINT': 'https://api.web3forms.com/submit',    # e.g. https://api.web3forms.com/submit
+    'FORM_KEY': '5b403149-dbc1-455f-b0fd-8b2dde5ad6cd',         # public access key for the form service, if it needs one
     'AUTHOR': 'Pavan',      # founder name as it should appear publicly
 }
 TODAY = datetime.date.today().isoformat()
