@@ -186,7 +186,9 @@ def render(p, index, arts):
     # booking block
     if SITE['BOOKING_URL']:
         book = ('<p><a class="btn btn-primary" href="%s" target="_blank" rel="noopener" data-track="booking_open">Choose a time</a></p>'
-                '<iframe src="%s" title="Book a strategy call" style="width:100%%;min-height:720px;border:1px solid #E4E5E8;border-radius:16px" loading="lazy"></iframe>') % (esc(SITE['BOOKING_URL']), esc(SITE.get('BOOKING_EMBED') or SITE['BOOKING_URL']))
+                '<div id="booking-inline" style="min-height:720px;border:1px solid #E4E5E8;border-radius:16px;overflow:hidden"></div>'
+                '<script src="https://bookings.nimbuspop.com/assets/embed.js" defer></script>'
+                '<script>window.addEventListener("load",function(){try{Bookings.inlineEmbed({url:%s,parent:"#booking-inline",height:"720px"});}catch(e){}});</script>') % (esc(SITE['BOOKING_URL']), json.dumps(SITE.get('BOOKING_EMBED') or SITE['BOOKING_URL']))
     else:
         book = '<div class="form-status info">Online booking is being set up and will open here shortly.%s</div>' % (
             ' In the meantime, email <a href="mailto:%s">%s</a>.' % (SITE['CONTACT_EMAIL'], SITE['CONTACT_EMAIL']) if SITE['CONTACT_EMAIL'] else '')
