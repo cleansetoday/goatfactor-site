@@ -7,6 +7,8 @@ Run:  python3 src/build.py    (writes the site into the repository root)
 No dependencies beyond the Python 3 standard library.
 """
 import html, json, os, re, glob, datetime
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -245,7 +247,7 @@ def render(p, index, arts):
             '<link rel="stylesheet" href="/assets/css/site.css?v=%s">'
             '<script>document.documentElement.classList.add("js");window.GF=%s</script>%s</head><body>%s%s<main id="main">%s</main>%s'
             '<script src="/assets/js/site.js?v=%s" defer></script></body></html>') % (
-        esc(title), esc(desc), url, robots, 'article' if sch == 'Article' else 'website', og_title, esc(desc), url, SITE['url'], VERSION, cfg, ld_html, nav, cr, body, footer(), VERSION)
+        esc(title), esc(desc), url, robots, 'article' if sch == 'Article' else 'website', og_title, esc(desc), url, SITE['url'], CSS_VERSION, cfg, ld_html, nav, cr, body, footer(), VERSION)
 
 
 def human(d):
@@ -261,6 +263,7 @@ def reading_time(body):
 
 
 VERSION = TODAY.replace('-', '')
+CSS_VERSION = sha256((Path(ROOT) / 'assets/css/site.css').read_bytes()).hexdigest()[:12]
 
 
 def main():
