@@ -13,7 +13,7 @@ SRC = os.path.join(ROOT, 'src')
 SITE = {
     'name': 'Goat Factor',
     'url': 'https://goatfactor.co',
-    'tagline': 'Video-led organic growth for B2B SaaS',
+    'tagline': 'B2B SaaS video marketing',
     # ---- Fill these in when they exist (see README). Empty means "not connected yet". ----
     'BOOKING_URL': 'https://goatfactor.zohobookings.in/507888000000030046',
     'BOOKING_EMBED': 'https://goatfactor.zohobookings.in/portal-embed#/507888000000030046',      # e.g. a Google Calendar appointment schedule or Cal.com link
@@ -31,18 +31,19 @@ LOGO = ('<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x
 
 NAV = [
     ('Services', '/services/', [
-        ('/services/buyer-intelligence/', 'Buyer intelligence', 'Know what buyers need to hear'),
-        ('/services/video-production/', 'Expert-led video production', 'Turn product expertise into video'),
-        ('/services/organic-distribution/', 'Organic distribution', 'Reach buyers where they evaluate'),
-        ('/services/performance-intelligence/', 'Performance intelligence', 'Measure what content changes'),
-        ('/services/', 'All services', 'How the four fit together'),
+        ('/services/buyer-intelligence/', 'Buyer & Competitor Research', 'What buyers search, ask and compare'),
+        ('/services/video-production/', 'SaaS Video Production', 'Demos, tutorials and comparisons'),
+        ('/services/saas-youtube-marketing/', 'SaaS YouTube Marketing', 'Run your YouTube channel'),
+        ('/services/organic-distribution/', 'Video SEO & Distribution', 'Google, AI search and your site'),
+        ('/services/performance-intelligence/', 'Content & Conversion Tracking', 'What videos actually did'),
+        ('/services/', 'All services', 'How they fit together'),
+    ]),
+    ('How We Work', '/how-we-work/', [
+        ('/how-we-work/', 'Cue. Shoot. Play. Replay.', 'Our process'),
+        ('/90-day-growth-program/', '90-day program', 'The main engagement'),
+        ('/video-marketing-audit/', 'Opportunity Audit', 'A paid first step'),
     ]),
     ('Research', '/lab/', None),
-    ('How We Work', '/how-we-work/', [
-        ('/how-we-work/', 'Cue. Shoot. Play. Replay.', 'Our operating method'),
-        ('/90-day-growth-program/', '90-day growth program', 'The main engagement'),
-        ('/buyer-intelligence-audit/', 'Buyer intelligence audit', 'A paid diagnostic to start'),
-    ]),
     ('Insights', '/insights/', None),
     ('About', '/about/', None),
 ]
@@ -106,16 +107,16 @@ def header(cur):
 
 def footer():
     cols = [
-        ('Services', [('/services/', 'All services'), ('/services/buyer-intelligence/', 'Buyer intelligence'), ('/services/video-production/', 'Video production'), ('/services/organic-distribution/', 'Organic distribution'), ('/services/performance-intelligence/', 'Performance intelligence')]),
-        ('Engage', [('/how-we-work/', 'How we work'), ('/90-day-growth-program/', '90-day growth program'), ('/buyer-intelligence-audit/', 'Buyer intelligence audit'), ('/book-a-call/', 'Book a strategy call'), ('/contact/', 'Contact')]),
+        ('Services', [('/services/', 'All services'), ('/services/buyer-intelligence/', 'Buyer & Competitor Research'), ('/services/video-production/', 'SaaS Video Production'), ('/services/saas-youtube-marketing/', 'SaaS YouTube Marketing'), ('/services/organic-distribution/', 'Video SEO & Distribution'), ('/services/performance-intelligence/', 'Content & Conversion Tracking')]),
+        ('Engage', [('/how-we-work/', 'How we work'), ('/90-day-growth-program/', '90-day program'), ('/video-marketing-audit/', 'Opportunity Audit'), ('/book-a-call/', 'Book a strategy call'), ('/contact/', 'Contact')]),
         ('Proof', [('/lab/', 'Goat Factor Lab'), ('/insights/', 'Insights')]),
         ('Company', [('/about/', 'About'), ('/privacy-policy/', 'Privacy policy'), ('/terms/', 'Terms of use')]),
     ]
     c = ''.join('<div><h2>%s</h2><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in ls)) for h, ls in cols)
     return ('<footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand">'
             '<a class="brand" href="/" aria-label="goatfactor home">%s<span>goat<em>factor</em></span></a>'
-            '<p style="margin-top:14px;max-width:34ch">Video-led organic growth for B2B SaaS. Cue. Shoot. Play. Replay.</p></div>%s</div>'
-            '<div class="foot-bottom"><span>&copy; %d Goat Factor</span><span>Founder-led. Built on research, video and evidence.</span></div></div></footer>') % (LOGO.format(f='#FFFFFF', t='#171A22'), c, datetime.date.today().year)
+            '<p style="margin-top:14px;max-width:34ch">B2B SaaS video marketing: YouTube, search and product videos.</p></div>%s</div>'
+            '<div class="foot-bottom"><span>&copy; %d Goat Factor</span><span>B2B SaaS video marketing. Founder-led.</span></div></div></footer>') % (LOGO.format(f='#FFFFFF', t='#171A22'), c, datetime.date.today().year)
 
 
 def crumbs(p, index):
@@ -164,9 +165,9 @@ def cards_for(paths, index, cls='g3'):
 
 def cta_band(kind='call'):
     if kind == 'audit':
-        return ('<div class="cta-band reveal"><div><h2>Start with evidence, not guesses.</h2><p>See what your buyers need before committing to a bigger program.</p></div>'
+        return ('<div class="cta-band reveal"><div><h2>Not sure video is worth it yet?</h2><p>Start with the audit. It tells you whether there is a real opportunity before you commit to a program.</p></div>'
                 '<div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div>')
-    return ('<div class="cta-band reveal"><div><h2>See where buyers lose sight of you.</h2><p>A 30-minute strategy call about your product, your buyers and whether we fit.</p></div>'
+    return ('<div class="cta-band reveal"><div><h2>Find out if video marketing makes sense for your SaaS.</h2><p>A 30-minute call about your product, your buyers and whether there is a real opportunity. No obligation.</p></div>'
             '<div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div>')
 
 
@@ -200,7 +201,7 @@ def render(p, index, arts):
     cr, crdata = crumbs(p, index)
     ld = []
     org = {'@type': 'Organization', '@id': SITE['url'] + '/#org', 'name': 'Goat Factor', 'url': SITE['url'] + '/', 'logo': SITE['url'] + '/assets/img/logo.png',
-           'description': 'Goat Factor is a founder-led, video-led organic growth partner for B2B SaaS companies.'}
+           'description': 'Goat Factor is a founder-led B2B SaaS video marketing specialist: research, video production, YouTube and search distribution, and measurement.'}
     if p['path'] == '/':
         ld += [dict(org, **{'@context': 'https://schema.org'}), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Goat Factor', 'url': SITE['url'] + '/'}]
     sch = p.get('schema', 'WebPage')
@@ -277,6 +278,11 @@ def main():
             dest = os.path.join(d, 'index.html')
         open(dest, 'w', encoding='utf-8').write(out)
         written.append(p)
+    # redirects for moved pages (static hosting: meta refresh + canonical)
+    REDIRECTS = {'/buyer-intelligence-audit/': '/video-marketing-audit/'}
+    for old, new in REDIRECTS.items():
+        d = os.path.join(ROOT, old.strip('/')); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0; url=%s"></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>' % (SITE['url'], new, new, new, new))
     # sitemap and robots
     urls = [p for p in written if not is_noindex(p) and p['path'] != '/404/']
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

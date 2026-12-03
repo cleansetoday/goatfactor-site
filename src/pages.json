@@ -1,10 +1,10 @@
 {
  "/about/": {
-  "title": "About Goat Factor: a founder-led, video-led growth partner",
+  "title": "About Goat Factor: founder-led B2B SaaS video marketing",
   "noindex": false
  },
- "/buyer-intelligence-audit/": {
-  "title": "Buyer intelligence audit for B2B SaaS",
+ "/video-marketing-audit/": {
+  "title": "Video Marketing Opportunity Audit for B2B SaaS",
   "noindex": false
  },
  "/book-a-call/": {
@@ -16,7 +16,7 @@
   "noindex": false
  },
  "/": {
-  "title": "Goat Factor | Video-led organic growth for B2B SaaS",
+  "title": "Goat Factor | B2B SaaS video marketing: YouTube, search and product videos",
   "noindex": false
  },
  "/how-we-work/": {
@@ -28,7 +28,7 @@
   "noindex": false
  },
  "/lab/video-results-in-saas-comparison-searches/": {
-  "title": "How often do SaaS comparison searches show video? A study of 21,976 US searches",
+  "title": "How often do SaaS comparison searches show video? A study of 21,889 US searches",
   "noindex": false
  },
  "/lab/": {
@@ -44,27 +44,31 @@
   "noindex": false
  },
  "/90-day-growth-program/": {
-  "title": "The 90-day video-led growth program for B2B SaaS",
+  "title": "90-day video marketing program for B2B SaaS",
   "noindex": false
  },
  "/services/": {
-  "title": "Services for B2B SaaS: research, video, distribution and measurement",
+  "title": "B2B SaaS video marketing services",
   "noindex": false
  },
  "/services/buyer-intelligence/": {
-  "title": "Buyer intelligence for B2B SaaS content",
+  "title": "Buyer and competitor research for B2B SaaS video marketing",
   "noindex": false
  },
  "/services/organic-distribution/": {
-  "title": "Organic distribution for SaaS video: YouTube, search and beyond",
+  "title": "Video SEO and distribution for B2B SaaS",
   "noindex": false
  },
  "/services/performance-intelligence/": {
-  "title": "Performance intelligence for SaaS video content",
+  "title": "Content and conversion tracking for SaaS video marketing",
   "noindex": false
  },
  "/services/video-production/": {
-  "title": "SaaS video production built on real product expertise",
+  "title": "SaaS video production: product demos, tutorials and comparisons",
+  "noindex": false
+ },
+ "/services/saas-youtube-marketing/": {
+  "title": "SaaS YouTube marketing: channel strategy, production and publishing",
   "noindex": false
  },
  "/terms/": {

@@ -1,17 +1,18 @@
 <!--
-title: How often do SaaS comparison searches show video? A study of 21,976 US searches
+title: How often do SaaS comparison searches show video? A study of 21,889 US searches
 nav_title: Video results in SaaS comparison searches
 crumb: Video in SaaS comparison searches
 card_title: Video results in SaaS comparison searches
 path: /lab/video-results-in-saas-comparison-searches/
-description: Goat Factor analysed 21,976 US "vs" searches around Salesforce, HubSpot and Jira. Among those with 100 or more monthly searches, 97% showed a video result.
+description: Goat Factor analysed 21,889 US "vs" searches around Salesforce, HubSpot and Jira. Among those with 100 or more monthly searches, 97% showed a video result.
 schema: Article
 category: Goat Factor Lab
 date: 2026-12-03
 summary: Among comparison searches with 100+ monthly searches, 97% showed a video result.
 kind: Lab study
 -->
-<p class="note"><strong>Key finding:</strong> among the 269 comparison searches with at least 100 estimated monthly searches, 260 (97%) showed a video result on Google, according to Semrush's US data for 1 December 2026.</p>
+<p class="note"><strong>Key finding:</strong> among the 268 comparison searches with at least 100 estimated monthly searches, 259 (97%) showed a video result on Google, according to Semrush's US data for 1 December 2026.</p>
+<p class="mut small">Corrected 3 December 2026: we removed one off-topic keyword ("salesforce vs servicenow stock"), which changed the count from 260 of 269 to 259 of 268. The percentage is unchanged.</p>
 
 <h2>Why we looked</h2>
 <p>When software buyers compare products, they often search for "product A vs product B". If those searches show video results, then video is part of how buyers evaluate options, not just a brand channel. We wanted to check how common that is, using real data rather than assumptions.</p>
@@ -20,7 +21,7 @@ kind: Lab study
 <ul>
  <li><strong>Source:</strong> Semrush Keyword Magic Tool, US database, broad match, exported on 1 December 2026.</li>
  <li><strong>Seeds:</strong> "salesforce vs", "hubspot vs" and "jira vs". Each export was capped at 10,000 rows.</li>
- <li><strong>Filtering:</strong> we kept keywords containing the product name and the word "vs", then removed duplicates across the three exports. That left 21,976 unique keywords with a combined estimated volume of 205,960 monthly searches.</li>
+ <li><strong>Filtering:</strong> we kept keywords containing the product name and the word "vs", matched as whole words (so "jira" does not match unrelated terms such as "jiren"), removed duplicates across the three exports, and excluded off-topic searches such as stock-price queries. That left 21,889 unique keywords with a combined estimated volume of 205,130 monthly searches.</li>
  <li><strong>Video detection:</strong> a keyword counted as showing video if its SERP features included "Video" or "Video carousel".</li>
 </ul>
 
@@ -28,11 +29,11 @@ kind: Lab study
 <div class="table-wrap"><table>
  <thead><tr><th>Measure</th><th>Result</th></tr></thead>
  <tbody>
-  <tr><td>Keywords with 100+ monthly searches showing a video result</td><td>260 of 269 (97%)</td></tr>
+  <tr><td>Keywords with 100+ monthly searches showing a video result</td><td>259 of 268 (97%)</td></tr>
   <tr><td>Top 100 keywords by volume showing a video result</td><td>97 of 100</td></tr>
   <tr><td>Share of total estimated volume on keywords with a video result</td><td>54.7%</td></tr>
-  <tr><td>Keywords with 100+ searches that also showed an AI Overview</td><td>262 of 269</td></tr>
-  <tr><td>Keywords with 100+ searches that showed review results</td><td>229 of 269</td></tr>
+  <tr><td>Keywords with 100+ searches that also showed an AI Overview</td><td>261 of 268</td></tr>
+  <tr><td>Keywords with 100+ searches that showed review results</td><td>229 of 268</td></tr>
  </tbody>
 </table></div>
 <p>Typical examples include "hubspot vs salesforce", "pipedrive vs hubspot", "asana vs jira" and "linear vs jira". All showed video results in the snapshot.</p>
@@ -45,7 +46,8 @@ kind: Lab study
 <ul>
  <li>Three seed products in one country. Other categories and markets may look different.</li>
  <li>Volumes and SERP features are Semrush estimates from a single snapshot. Results change over time and by location and device.</li>
- <li>Almost none of the long-tail keywords (20,929 of 21,976) had any SERP features recorded, mostly because their estimated volume was very low. That is why we focus on keywords with 100 or more searches rather than quoting a share of all keywords.</li>
- <li>Broad match includes some searches that are not product comparisons, such as stock or task-type queries.</li>
+ <li>Almost none of the long-tail keywords (20,843 of 21,889) had any SERP features recorded, mostly because their estimated volume was very low. That is why we focus on keywords with 100 or more searches rather than quoting a share of all keywords.</li>
+ <li>Broad match includes some searches that are not product comparisons. We removed clearly off-topic queries (such as stock prices), but some remaining terms are about tool features (for example "story vs task in jira") rather than head-to-head comparisons. Multi-product comparisons count once.</li>
+ <li>A video result shows an opportunity exists on the page. It is not evidence that video generates leads or sales.</li>
  <li>The presence of a video result says nothing about which videos appear, who made them or whether buyers click them.</li>
 </ul>
