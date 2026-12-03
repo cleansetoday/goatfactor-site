@@ -240,6 +240,8 @@ def render(p, index, arts):
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">'
             '<meta name="theme-color" content="#171A22">'
             '<link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
+            '<link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+            '<link rel="preload" href="/assets/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
             '<link rel="stylesheet" href="/assets/css/site.css?v=%s">'
             '<script>document.documentElement.classList.add("js");window.GF=%s</script>%s</head><body>%s%s<main id="main">%s</main>%s'
             '<script src="/assets/js/site.js?v=%s" defer></script></body></html>') % (
