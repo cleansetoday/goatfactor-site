@@ -173,8 +173,34 @@ def cta_band(kind='call'):
             '<div class="btn-row"><a class="btn btn-primary" href="/book-a-call/" data-track="cta_book_call">Book a strategy call</a></div></div>')
 
 
+def label_card_table(match):
+    table = match[0]
+    head, body = table.split('<tbody>', 1)
+    headings = re.findall(r'<th>([^<]+)</th>', head)
+    if not headings:
+        raise ValueError('A responsive card table needs plain-text column headings')
+
+    def label_row(row_match):
+        cells = list(re.finditer(r'<td(?: [^>]*)?>(.*?)</td>', row_match[1], re.S))
+        if len(cells) != len(headings):
+            raise ValueError('Card table row does not match its column headings')
+        row = row_match[1]
+        for cell, heading in reversed(list(zip(cells, headings))):
+            start, end = cell.span(1)
+            row = (row[:start] + f'<span class="table-label" aria-hidden="true">{heading}</span>'
+                   + f'<span class="table-value">{row[start:end]}</span>' + row[end:])
+        return f'<tr role="row">{row}</tr>'
+
+    head = head.replace('<thead>', '<thead role="rowgroup">').replace('<tr>', '<tr role="row">')
+    head = head.replace('<th>', '<th scope="col" role="columnheader">')
+    body = re.sub(r'<tr>(.*?)</tr>', label_row, body, flags=re.S)
+    body = re.sub(r'<td(?=[ >])', '<td role="cell"', body)
+    return head.replace('<table ', '<table role="table" ', 1) + '<tbody role="rowgroup">' + body
+
+
 def render(p, index, arts):
-    body = p['_body']
+    body = re.sub(r'<table class="table-cards(?: [^"]*)?">.*?</table>',
+                  label_card_table, p['_body'], flags=re.S)
     body = re.sub(r'\{\{video (.*?)\}\}', lambda m: video_tag(m.group(1)), body)
     body = re.sub(r'\{\{cards (.*?)\}\}', lambda m: cards_for([x.strip() for x in m.group(1).split(',')], index), body)
     body = re.sub(r'\{\{cards2 (.*?)\}\}', lambda m: cards_for([x.strip() for x in m.group(1).split(',')], index, 'g2'), body)
