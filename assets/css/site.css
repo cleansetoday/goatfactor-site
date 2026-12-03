@@ -383,3 +383,31 @@ section.section.roomy{padding-block:clamp(72px,10vw,136px)}
 @media (max-width:560px){.serp{font-size:14px}.serp td,.serp th{padding:10px 8px}.serp td:last-child{min-width:150px}}
 .founder-photo{width:200px;height:200px;border-radius:24px;object-fit:cover;display:block}
 @media (max-width:560px){.founder-photo{width:140px;height:140px}}
+/* centered layout pass */
+.hero-stack{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-stack h1{max-width:18ch;margin-inline:auto}
+.hero-stack .lead{margin-inline:auto}
+.hero-stack .eyebrow{justify-content:center}
+.hero-stack .btn-row,.hero-stack .trust-row{justify-content:center}
+.hero-film{width:100%;max-width:1100px;margin-inline:auto}
+.vid{margin-inline:auto;width:100%}
+.vid video{object-position:center center}
+.page-hero .wrap>div:first-child:only-child,.page-hero .wrap:not(.hero-grid):not(.split){text-align:center}
+.page-hero .wrap:not(.hero-grid):not(.split) h1,.page-hero .wrap:not(.hero-grid):not(.split) .lead{margin-inline:auto}
+.page-hero .wrap:not(.hero-grid):not(.split) .eyebrow,.page-hero .wrap:not(.hero-grid):not(.split) .btn-row{justify-content:center}
+.answer-line{margin-inline:auto;text-align:center}
+.surfaces{justify-content:center}
+@media (max-width:900px){
+ .hero-grid,.split{text-align:center}
+ .hero-grid .btn-row,.split .btn-row,.hero-grid .eyebrow,.split>div>.eyebrow{justify-content:center}
+ .hero-grid .lead,.split .lead{margin-inline:auto}
+ .split .tick,.split ul.tick,.split .report,.split .fbars,.split .ilist,.split .outputs{text-align:left}
+ .outputs{display:inline-grid;margin-inline:auto}
+ .founder{justify-items:center;text-align:center}
+ .founder .eyebrow{justify-content:center}
+ .cta-band{text-align:center;justify-content:center}
+ .cta-band .btn-row{justify-content:center}
+ section.section>.wrap>.eyebrow,section.section>.wrap>h2,section.section>.wrap>h2.narrow{text-align:center;margin-inline:auto;display:flex;justify-content:center}
+ section.section>.wrap>h2{display:block}
+ section.section>.wrap>p.lead,section.section>.wrap>p.mut{text-align:center;margin-inline:auto}
+}
