@@ -262,6 +262,8 @@ def reading_time(body):
     return max(2, round(words / 230))
 
 
+CRAWL_EXCLUSIONS = ('/src/', '/privacy-policy/', '/terms/')
+
 VERSION = TODAY.replace('-', '')
 CSS_VERSION = sha256((Path(ROOT) / 'assets/css/site.css').read_bytes()).hexdigest()[:12]
 
@@ -289,13 +291,19 @@ def main():
         d = os.path.join(ROOT, old.strip('/')); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0; url=%s"></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>' % (SITE['url'], new, new, new, new))
     # sitemap and robots
-    urls = [p for p in written if not is_noindex(p) and p['path'] != '/404/']
+    urls = [
+        p for p in written
+        if not is_noindex(p) and p['path'] != '/404/'
+        and not p['path'].startswith(CRAWL_EXCLUSIONS)
+    ]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in urls:
         sm.append('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (SITE['url'], p['path'], p.get('updated') or p.get('date') or TODAY))
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('\n'.join(sm))
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: %s/sitemap.xml\n' % SITE['url'])
+    robots = ['User-agent: *', *(f'Disallow: {path}' for path in CRAWL_EXCLUSIONS),
+              '', f"Sitemap: {SITE['url']}/sitemap.xml", '']
+    (Path(ROOT) / 'robots.txt').write_text('\n'.join(robots), encoding='utf-8')
     # link report data
     json.dump({p['path']: {'title': p['title'], 'noindex': is_noindex(p)} for p in written}, open(os.path.join(SRC, 'pages.json'), 'w'), indent=1)
     print('built %d pages, %d in sitemap' % (len(written), len(urls)))

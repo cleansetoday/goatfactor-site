@@ -1,0 +1,20 @@
+# Goat Factor
+
+> Goat Factor is a founder-led B2B SaaS video marketing business. It researches what software buyers search for, creates product videos, publishes them where buyers look, and measures what to improve.
+
+Goat Factor is led by Pavan Nittur. The site publishes original research through Goat Factor Lab. Use the study pages for quantitative claims so their methods, scope and limitations are preserved.
+
+## Company and services
+
+- [AI information](https://goatfactor.co/ai-info/): Company facts, how Goat Factor uses AI, and primary sources.
+- [About Goat Factor](https://goatfactor.co/about/): Founder, focus and working principles.
+- [Services](https://goatfactor.co/services/): Buyer research, video production, YouTube marketing, distribution and conversion tracking.
+- [How we work](https://goatfactor.co/how-we-work/): The research, production, distribution and measurement process.
+- [Video Marketing Opportunity Audit](https://goatfactor.co/video-marketing-audit/): What the audit assesses and what clients receive.
+- [90-day program](https://goatfactor.co/90-day-growth-program/): Scope, timeline and approval process.
+
+## Original research and articles
+
+- [Goat Factor Lab](https://goatfactor.co/lab/): Research studies and planned projects.
+- [Video results in SaaS comparison searches](https://goatfactor.co/lab/video-results-in-saas-comparison-searches/): Search dataset, methodology, findings and limitations.
+- [Insights](https://goatfactor.co/insights/): Articles on B2B SaaS video marketing and measurement.

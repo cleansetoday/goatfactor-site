@@ -1,5 +1,6 @@
 User-agent: *
-Allow: /
 Disallow: /src/
+Disallow: /privacy-policy/
+Disallow: /terms/
 
 Sitemap: https://goatfactor.co/sitemap.xml
