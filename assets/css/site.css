@@ -582,3 +582,40 @@ section.section>.wrap>p.mut{max-width:62ch}
   .flow:has(>li>ul) :is(.when,h3){margin-bottom:0}
   .flow:has(>li>ul) ul{width:auto;margin-inline:0}
 }
+
+/* Mobile alignment: common gutters, compact article headers, readable body copy. */
+@media (max-width: 640px) {
+  :root { --mobile-gutter: clamp(18px, 5.5vw, 24px); }
+  .wrap { padding-inline: var(--mobile-gutter); }
+  .nav { min-height: 64px; gap: 12px; }
+  .nav > nav { display: contents; }
+  .nav .menu-toggle { margin-inline-end: 0; flex-shrink: 0; }
+  .brand { font-size: 22px; }
+  .brand svg { flex-shrink: 0; }
+  .crumbs { padding-top: 14px; font-size: .75rem; line-height: 1.55; }
+  .page-hero { padding-block: 32px 40px; }
+  .page-hero .eyebrow { margin-bottom: 14px; }
+  .page-hero h1, .hero h1 { font-size: clamp(30px, 8vw, 42px); line-height: 1.12; }
+  .page-hero .lead, .hero .lead { font-size: clamp(16px, 4.3vw, 18px); line-height: 1.6; }
+  .page-hero.article { padding-block: 32px 36px; }
+  .page-hero.article .lead { margin: 0 auto 20px; }
+  .page-hero.article .byline { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0; text-align: center; line-height: 1.5; font-size: .8125rem; }
+  .page-hero.article .byline a { padding-block: 0; }
+  .article:not(.page-hero) { text-align: left; }
+  .article:not(.page-hero) :is(p,li) { font-size: 16px; line-height: 1.75; }
+  .article:not(.page-hero) h2 { font-size: clamp(23px, 6vw, 28px); margin-top: 32px; }
+  .article:not(.page-hero) h3 { font-size: 21px; margin-top: 24px; }
+  .article:not(.page-hero) > :first-child { margin-top: 0; }
+  section.section { padding-block: 44px; }
+  section.section.tight { padding-block: 36px; }
+  section.section.roomy { padding-block: 56px; }
+  section.section>.wrap:not(.article)>h2.narrow { max-width: 100%; }
+  .cta-band { padding: 24px 18px; }
+  .btn-row { max-width: 100%; }
+  .btn { max-width: 100%; padding-block: 10px; }
+  .table-wrap { min-width: 0; }
+  .table-value { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .table-cards tbody td { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
